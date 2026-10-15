@@ -190,16 +190,6 @@ final class PhabricatorApplicationTransactionCommentEditor
       return;
     }
 
-    $request = $this->getRequest();
-    if (!$request) {
-      throw new PhutilInvalidStateException('setRequest');
-    }
-
-    $cancel_uri = $this->getCancelURI();
-    if (!strlen($cancel_uri)) {
-      throw new PhutilInvalidStateException('setCancelURI');
-    }
-
     // If you're deleting a comment, we try to prompt you for MFA if you have
     // it configured, but do not require that you have it configured. In most
     // cases, this is administrators removing content.
@@ -256,6 +246,17 @@ final class PhabricatorApplicationTransactionCommentEditor
             $error,
           ));
       }
+    }
+
+    // Only an edit which prompts for MFA needs a request to prompt with.
+    $request = $this->getRequest();
+    if (!$request) {
+      throw new PhutilInvalidStateException('setRequest');
+    }
+
+    $cancel_uri = $this->getCancelURI();
+    if (!strlen($cancel_uri)) {
+      throw new PhutilInvalidStateException('setCancelURI');
     }
 
     $workflow_key = sprintf(
