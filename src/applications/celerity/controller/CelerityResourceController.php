@@ -129,9 +129,21 @@ abstract class CelerityResourceController extends PhabricatorController {
 
       $response->setContentIterator(array($data));
     } else {
-      $response
-        ->setContent($data)
-        ->setCompressResponse(true);
+      $response->setContent($data);
+
+      // These formats are already compressed, so compressing them again
+      // costs CPU on both ends and saves nothing.
+      $precompressed_types = array(
+        'woff2' => true,
+        'png' => true,
+        'jpg' => true,
+        'gif' => true,
+        'mp3' => true,
+      );
+
+      if (!isset($precompressed_types[$type])) {
+        $response->setCompressResponse(true);
+      }
     }
 
 
