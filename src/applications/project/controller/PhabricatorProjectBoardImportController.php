@@ -46,11 +46,13 @@ final class PhabricatorProjectBoardImportController
     if ($request->isFormPost()) {
       $import_phid = $request->getArr('importProjectPHID');
       $import_phid = reset($import_phid);
+      $import_triggers = $request->getBool('triggers');
 
       $import_columns = id(new PhabricatorProjectColumnQuery())
         ->setViewer($viewer)
         ->withProjectPHIDs(array($import_phid))
         ->withIsProxyColumn(false)
+        ->needTriggers(true)
         ->execute();
       if (!$import_columns) {
         return $this->newDialog()
@@ -73,8 +75,13 @@ final class PhabricatorProjectBoardImportController
           ->setSequence($import_column->getSequence())
           ->setProjectPHID($project->getPHID())
           ->setName($import_column->getName())
-          ->setProperties($import_column->getProperties())
-          ->save();
+          ->setProperties($import_column->getProperties());
+
+        if ($import_triggers) {
+          $new_column->setTriggerPHID($import_column->getTriggerPHID());
+        }
+
+        $new_column->save();
       }
       $xactions = array();
       $xactions[] = id(new PhabricatorProjectTransaction())
@@ -113,14 +120,29 @@ final class PhabricatorProjectBoardImportController
         ->setParameters(array('mustHaveColumns' => true))
       ->setLimit(1));
 
+    $trigger_import_checkbox = id(new AphrontFormCheckboxControl())
+      ->setLabel(pht('Import Triggers'))
+      ->addCheckbox(
+        'triggers',
+        1,
+        pht('Set the same workboard column triggers.'),
+        true);
+
+    $form = id(new AphrontFormView())
+      ->setUser($viewer)
+      ->appendControl($proj_selector)
+      ->appendControl($trigger_import_checkbox)
+      ->appendControl(
+        id(new AphrontFormSubmitControl())
+          ->addCancelButton($board_uri)
+          ->setValue(pht('Import')));
+
     return $this->newDialog()
       ->setTitle(pht('Import Columns'))
       ->setWidth(AphrontDialogView::WIDTH_FORM)
       ->appendParagraph(pht('Choose a project or a milestone to import '.
         'columns from:'))
-      ->appendChild($proj_selector)
-      ->addCancelButton($board_uri)
-      ->addSubmitButton(pht('Import'));
+      ->appendChild($form);
   }
 
   /**
