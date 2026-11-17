@@ -246,6 +246,11 @@ final class PHUIObjectItemView extends AphrontTagView {
     return $this;
   }
 
+  /**
+   * Make the entire area of the item one single link to $this->href.
+   *
+   * @param bool $clickable
+   */
   public function setClickable($clickable) {
     $this->clickable = $clickable;
     return $this;
@@ -445,10 +450,7 @@ final class PHUIObjectItemView extends AphrontTagView {
     }
 
     if ($this->getClickable()) {
-      Javelin::initBehavior('linked-container');
-
       $item_classes[] = 'phui-oi-linked-container';
-      $sigils[] = 'linked-container';
     }
 
     return array(
@@ -490,7 +492,7 @@ final class PHUIObjectItemView extends AphrontTagView {
     }
 
     $header_link = phutil_tag(
-      $this->href ? 'a' : 'div',
+      ($this->href && !$this->getClickable()) ? 'a' : 'div',
       array(
         'href' => $this->href,
         'class' => 'phui-oi-link',
@@ -738,7 +740,8 @@ final class PHUIObjectItemView extends AphrontTagView {
         $this->getImageIcon());
     }
 
-    if ($image && (phutil_nonempty_stringlike($this->href) ||
+    if ($image && !$this->getClickable() &&
+        (phutil_nonempty_stringlike($this->href) ||
         phutil_nonempty_stringlike($this->imageHref))) {
       $image_href = ($this->imageHref) ? $this->imageHref : $this->href;
       $image = phutil_tag(
@@ -941,7 +944,21 @@ final class PHUIObjectItemView extends AphrontTagView {
         $frame_content,
       ));
 
-    return $frame;
+    $link_container = null;
+    if ($this->href && $this->getClickable()) {
+      $link_container = phutil_tag(
+      'a',
+      array(
+        'href' => $this->href,
+        'class' => 'phui-oi-frame-link',
+        'title' => $title_text,
+      ),
+      array(
+        $frame,
+      ));
+    }
+
+    return $link_container ?? $frame;
   }
 
   private function renderStatusIcon($icon, $label) {

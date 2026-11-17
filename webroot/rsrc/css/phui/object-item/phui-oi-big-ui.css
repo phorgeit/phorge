@@ -21,7 +21,7 @@
   position: relative;
 }
 
-.phui-oi-list-big a.phui-oi-link {
+.phui-oi-list-big .phui-oi-link {
   color: {$blacktext};
   font-size: {$biggestfontsize};
 }
@@ -48,7 +48,7 @@
   padding: 5px;
 }
 
-.phui-oi-list-big .phui-oi-visited a.phui-oi-link {
+.phui-oi-list-big .phui-oi-visited .phui-oi-link {
   color: {$violet};
 }
 

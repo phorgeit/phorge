@@ -9,7 +9,7 @@ return array(
   'names' => array(
     'conpherence.pkg.css' => '7ee12c0b',
     'conpherence.pkg.js' => 'b9c54e6f',
-    'core.pkg.css' => '424e79a7',
+    'core.pkg.css' => 'd142caf1',
     'core.pkg.js' => '206377d7',
     'dark-console.pkg.js' => 'fc078065',
     'differential.pkg.css' => '3b62b212',
@@ -119,7 +119,7 @@ return array(
     'rsrc/css/phui/calendar/phui-calendar-list.css' => 'c80b562d',
     'rsrc/css/phui/calendar/phui-calendar-month.css' => 'cb758c42',
     'rsrc/css/phui/calendar/phui-calendar.css' => '5dfee96b',
-    'rsrc/css/phui/object-item/phui-oi-big-ui.css' => 'fa74cc35',
+    'rsrc/css/phui/object-item/phui-oi-big-ui.css' => 'fb709a66',
     'rsrc/css/phui/object-item/phui-oi-color.css' => 'b517bfa0',
     'rsrc/css/phui/object-item/phui-oi-drag-ui.css' => 'da15d3dc',
     'rsrc/css/phui/object-item/phui-oi-flush-ui.css' => '490e2e2e',
@@ -416,7 +416,6 @@ return array(
     'rsrc/js/core/behavior-keyboard-shortcuts.js' => '408a69dd',
     'rsrc/js/core/behavior-lightbox-attachments.js' => 'd7f6a6b5',
     'rsrc/js/core/behavior-line-linker.js' => 'ab273e9d',
-    'rsrc/js/core/behavior-linked-container.js' => '861b6cde',
     'rsrc/js/core/behavior-more.js' => '506aa3f4',
     'rsrc/js/core/behavior-object-selector.js' => '98ef467f',
     'rsrc/js/core/behavior-oncopy.js' => 'd336267a',
@@ -565,7 +564,6 @@ return array(
     'javelin-behavior-launch-icon-composer' => 'a17b84f1',
     'javelin-behavior-lightbox-attachments' => 'd7f6a6b5',
     'javelin-behavior-line-chart' => 'c3ea5759',
-    'javelin-behavior-linked-container' => '861b6cde',
     'javelin-behavior-macro-remarkup-button-meme' => '44d02113',
     'javelin-behavior-maniphest-batch-selector' => '1f5c3cb3',
     'javelin-behavior-maniphest-list-editor' => 'c687e867',
@@ -782,7 +780,7 @@ return array(
     'phui-lightbox-css' => 'e4015eff',
     'phui-list-view-css' => 'd9152fdb',
     'phui-object-box-css' => 'b8d7eea0',
-    'phui-oi-big-ui-css' => 'fa74cc35',
+    'phui-oi-big-ui-css' => 'fb709a66',
     'phui-oi-color-css' => 'b517bfa0',
     'phui-oi-drag-ui-css' => 'da15d3dc',
     'phui-oi-flush-ui-css' => '490e2e2e',
@@ -1622,11 +1620,6 @@ return array(
       'phuix-button-view',
       'javelin-magical-init',
     ),
-    '861b6cde' => array(
-      'javelin-behavior',
-      'javelin-dom',
-      'javelin-stratcom',
-    ),
     '8841c560' => array(
       'javelin-install',
       'javelin-util',
@@ -2280,9 +2273,6 @@ return array(
       'javelin-install',
       'javelin-event',
     ),
-    'fa74cc35' => array(
-      'phui-oi-list-view-css',
-    ),
     'fabc70ac' => array(
       'javelin-behavior',
       'javelin-dom',
@@ -2292,6 +2282,9 @@ return array(
       'phabricator-phtize',
       'phabricator-diff-changeset-list',
       'phuix-formation-view',
+    ),
+    'fb709a66' => array(
+      'phui-oi-list-view-css',
     ),
     'fe7cdb3b' => array(
       'javelin-install',
