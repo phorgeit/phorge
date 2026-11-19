@@ -1139,6 +1139,19 @@ abstract class PhabricatorProfileMenuEngine extends Phobject {
     return PhabricatorProfileMenuItemConfiguration::initializeNewBuiltin();
   }
 
+  protected function newFlagsItem() {
+    $application =
+      PhabricatorApplication::getByClass(PhabricatorFlagsApplication::class);
+    $properties = array(
+      'name' => pht('My Flagged Items'),
+      'application' => $application->getPHID(),
+    );
+    return $this->newItem()
+      ->setBuiltinKey($application->getPHID())
+      ->setMenuItemKey(PhabricatorApplicationProfileMenuItem::MENUITEMKEY)
+      ->setMenuItemProperties($properties);
+  }
+
   protected function newManageItem() {
     return $this->newItem()
       ->setBuiltinKey(self::ITEM_MANAGE)

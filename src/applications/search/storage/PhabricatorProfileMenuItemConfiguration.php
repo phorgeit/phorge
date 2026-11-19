@@ -226,6 +226,11 @@ final class PhabricatorProfileMenuItemConfiguration
     return $this->getMenuItem()->newPageContent($this);
   }
 
+  /**
+   * Sort "head" items above other items. Defaults to false.
+   *
+   * @param bool $is_head_item
+   */
   public function setIsHeadItem($is_head_item) {
     $this->isHeadItem = $is_head_item;
     return $this;
@@ -235,6 +240,11 @@ final class PhabricatorProfileMenuItemConfiguration
     return $this->isHeadItem;
   }
 
+  /**
+   * Sort "tail" items below other items. Defaults to false.
+   *
+   * @param bool $is_tail_item
+   */
   public function setIsTailItem($is_tail_item) {
     $this->isTailItem = $is_tail_item;
     return $this;

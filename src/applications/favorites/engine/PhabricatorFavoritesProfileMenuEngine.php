@@ -42,6 +42,11 @@ final class PhabricatorFavoritesProfileMenuEngine
       }
     }
 
+    if (PhabricatorApplication::isClassInstalledForViewer(
+        PhabricatorFlagsApplication::class,
+        $viewer)) {
+      $items[] = $this->newFlagsItem();
+    }
     $items[] = $this->newDividerItem('tail');
     $items[] = $this->newManageItem()
       ->setMenuItemProperty('name', pht('Edit Favorites'));
