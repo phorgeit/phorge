@@ -76,6 +76,25 @@ final class PhabricatorOpcodeCacheSpec extends PhabricatorCacheSpec {
           ->addPHPConfig('opcache.validate_timestamps')
           ->addPhabricatorConfig('phabricator.developer-mode');
       }
+
+      $mem_in_use = $this->getUsedMemory();
+      $mem_total = $this->getTotalMemory();
+      $mem_ratio = $mem_total > 0 ? ($mem_in_use / $mem_total) * 100 : 0;
+      if ($mem_ratio > 90.0) {
+        $summary = pht('PHP OPcache nearly full.');
+        $message = pht(
+          '%s%% of PHP Zend OPcache memory is in use. To ensure that all '.
+          'content can be held in cache, increase the configuration value.',
+          number_format($mem_ratio, 1));
+
+        $this->newIssue('extension.opcache.nearlyfull')
+          ->setShortName(pht('OPcache Nearly Full'))
+          ->setName(pht('Zend OPcache Nearly Full'))
+          ->setSummary($summary)
+          ->addPHPConfig('opcache.memory_consumption')
+          ->setMessage($message);
+      }
+
     } else {
       $this->setIsEnabled(false);
 
