@@ -19,11 +19,8 @@ ul.phui-oi-list-view {
   margin: 0;
 }
 
-.phui-oi-list-view .phui-info-view {
+.phui-object-box .phui-info-view {
   margin: 0;
-}
-
-.phui-object-box .phui-oi-list-view .phui-info-view {
   color: {$greytext};
   border: none;
 }
