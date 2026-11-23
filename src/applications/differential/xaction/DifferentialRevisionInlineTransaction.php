@@ -110,7 +110,9 @@ final class DifferentialRevisionInlineTransaction
           ->getDefaultSuggestionText();
       }
 
-      if (phutil_nonempty_string($text) && ($text !== $original)) {
+      // An empty replacement deletes the selected lines. A replacement of "\n"
+      // leaves one blank line, so preserve the exact replacement text.
+      if ($text !== $original) {
         $suggestion = $text;
       }
     }
