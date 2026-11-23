@@ -15,7 +15,7 @@ return array(
     'differential.pkg.css' => '3b62b212',
     'differential.pkg.js' => '69da62a0',
     'diffusion.pkg.css' => '91e57dc1',
-    'diffusion.pkg.js' => '3fba0510',
+    'diffusion.pkg.js' => '64890519',
     'maniphest.pkg.css' => '3549ec0e',
     'maniphest.pkg.js' => 'f17ec1b3',
     'rsrc/audio/basic/alert.mp3' => '17889334',
@@ -320,7 +320,6 @@ return array(
     'rsrc/js/application/differential/behavior-populate.js' => 'fabc70ac',
     'rsrc/js/application/diffusion/DiffusionLocateFileSource.js' => 'c2129f37',
     'rsrc/js/application/diffusion/ExternalEditorLinkEngine.js' => '0597e99e',
-    'rsrc/js/application/diffusion/behavior-audit-preview.js' => 'b7b73831',
     'rsrc/js/application/diffusion/behavior-commit-branches.js' => '4b671572',
     'rsrc/js/application/diffusion/behavior-commit-graph.js' => '9bc1dd14',
     'rsrc/js/application/diffusion/behavior-locate-file.js' => '4c77f259',
@@ -517,7 +516,6 @@ return array(
     'javelin-behavior-aphront-form-disable-on-submit' => 'c60fb44a',
     'javelin-behavior-aphront-more' => '506aa3f4',
     'javelin-behavior-audio-source' => '6e815b50',
-    'javelin-behavior-audit-preview' => 'b7b73831',
     'javelin-behavior-badge-view' => '92cdd7b6',
     'javelin-behavior-bulk-editor' => 'aa6d2308',
     'javelin-behavior-bulk-job-reload' => '3829a3cf',
@@ -1903,12 +1901,6 @@ return array(
     'b748c1de' => array(
       'phui-theme-css',
     ),
-    'b7b73831' => array(
-      'javelin-behavior',
-      'javelin-dom',
-      'javelin-util',
-      'phabricator-shaped-request',
-    ),
     'b82fc780' => array(
       'javelin-install',
       'javelin-dom',
@@ -2505,7 +2497,6 @@ return array(
     'diffusion.pkg.js' => array(
       'javelin-behavior-diffusion-pull-lastmodified',
       'javelin-behavior-diffusion-commit-graph',
-      'javelin-behavior-audit-preview',
     ),
     'maniphest.pkg.css' => array(
       'maniphest-task-summary-css',
