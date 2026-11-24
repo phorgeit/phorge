@@ -58,12 +58,11 @@ final class PhabricatorMainMenuView extends AphrontView {
     $alerts = array();
     $search_button = '';
     $app_button = '';
-    $aural = null;
 
     $is_full = $this->isFullSession($viewer);
 
     if ($is_full) {
-      list($menu, $dropdowns, $aural) = $this->renderNotificationMenu();
+      list($menu, $dropdowns) = $this->renderNotificationMenu();
       if (array_filter($menu)) {
         $alerts[] = $menu;
       }
@@ -90,15 +89,6 @@ final class PhabricatorMainMenuView extends AphrontView {
           'class' => 'phabricator-main-menu-alerts',
         ),
         $alerts);
-    }
-
-    if ($aural) {
-      $aural = javelin_tag(
-        'span',
-        array(
-          'aural' => true,
-        ),
-        phutil_implode_html(' ', $aural));
     }
 
     $extensions = PhabricatorMainMenuBarExtension::getAllEnabledExtensions();
@@ -162,7 +152,6 @@ final class PhabricatorMainMenuView extends AphrontView {
         $search_button,
         $this->renderPhabricatorLogo(),
         $alerts,
-        $aural,
         $search_menu,
         $menu_bar,
       ));
@@ -346,7 +335,6 @@ final class PhabricatorMainMenuView extends AphrontView {
     require_celerity_resource('phabricator-notification-menu-css');
 
     $container_classes = array('alert-notifications');
-    $aural = array();
 
     $dropdown_query = id(new AphlictDropdownDataQuery())
       ->setViewer($viewer);
@@ -363,24 +351,12 @@ final class PhabricatorMainMenuView extends AphrontView {
 
       $message_count_number = $conpherence_data['rawCount'];
 
-      if ($message_count_number) {
-        $aural[] = phutil_tag(
-          'a',
-          array(
-            'href' => '/conpherence/',
-          ),
-          pht(
-            '%s unread messages.',
-            new PhutilNumber($message_count_number)));
-      } else {
-        $aural[] = pht('No messages.');
-      }
-
       $message_count_tag = phutil_tag(
         'span',
         array(
           'id'    => $message_count_id,
           'class' => 'phabricator-main-menu-message-count',
+          'aria-hidden' => 'true',
         ),
         $conpherence_data['count']);
 
@@ -403,7 +379,9 @@ final class PhabricatorMainMenuView extends AphrontView {
           'href'  => '/conpherence/',
           'class' => implode(' ', $container_classes),
           'id'    => $message_id,
-          'aria-label' => pht('Chat Messages'),
+          'aria-label' => pht(
+            '%s unread chat messages.',
+            new PhutilNumber($message_count_number)),
         ),
         array(
           $message_icon_tag,
@@ -445,24 +423,12 @@ final class PhabricatorMainMenuView extends AphrontView {
 
       $count_number = $notification_data['rawCount'];
 
-      if ($count_number) {
-        $aural[] = phutil_tag(
-          'a',
-          array(
-            'href' => '/notification/',
-          ),
-          pht(
-            '%s unread notifications.',
-            new PhutilNumber($count_number)));
-      } else {
-        $aural[] = pht('No notifications.');
-      }
-
       $count_tag = phutil_tag(
         'span',
         array(
           'id'    => $count_id,
           'class' => 'phabricator-main-menu-alert-count',
+          'aria-hidden' => 'true',
         ),
         $notification_data['count']);
 
@@ -485,7 +451,9 @@ final class PhabricatorMainMenuView extends AphrontView {
           'href'  => '/notification/',
           'class' => implode(' ', $container_classes),
           'id'    => $bubble_id,
-          'aria-label' => pht('Notifications'),
+          'aria-label' => pht(
+            '%s unread notifications.',
+            new PhutilNumber($count_number)),
         ),
         array($icon_tag, $count_tag));
 
@@ -525,24 +493,12 @@ final class PhabricatorMainMenuView extends AphrontView {
 
         $setup_count_number = count($open);
 
-        if ($setup_count_number) {
-          $aural[] = phutil_tag(
-            'a',
-            array(
-              'href' => '/config/issue/',
-            ),
-            pht(
-              '%s unresolved issues.',
-              new PhutilNumber($setup_count_number)));
-        } else {
-          $aural[] = pht('No issues.');
-        }
-
         $setup_count_tag = phutil_tag(
           'span',
           array(
             'id'    => $setup_count_id,
             'class' => 'phabricator-main-menu-setup-count',
+            'aria-hidden' => 'true',
           ),
           $setup_count_number);
 
@@ -565,7 +521,9 @@ final class PhabricatorMainMenuView extends AphrontView {
             'href'  => '/config/issue/',
             'class' => implode(' ', $container_classes),
             'id'    => $setup_id,
-            'aria-label' => pht('Unresolved Setup Issues'),
+            'aria-label' => pht(
+              '%s unresolved setup issues.',
+              new PhutilNumber($setup_count_number)),
           ),
           array(
             $setup_icon_tag,
@@ -623,6 +581,7 @@ final class PhabricatorMainMenuView extends AphrontView {
           array(
             'class' => 'phabricator-main-menu-setup-count',
             'id' => $count_id,
+            'aria-hidden' => 'true',
           ),
           1);
 
@@ -632,7 +591,7 @@ final class PhabricatorMainMenuView extends AphrontView {
             'href' => $settings_uri,
             'class' => 'setup-unread',
             'id' => $bubble_id,
-            'aria-label' => pht('Account Setup Issues'),
+            'aria-label' => pht('Unresolved account setup issue'),
           ),
           array(
             $user_icon,
@@ -676,7 +635,6 @@ final class PhabricatorMainMenuView extends AphrontView {
         $user_tag,
       ),
       $dropdowns,
-      $aural,
     );
   }
 

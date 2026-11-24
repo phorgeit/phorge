@@ -2247,17 +2247,17 @@ final class PhabricatorUSEnglishTranslation
           'so this is likely a bottleneck. '.
           'Use "bin/lock log --name %s" to review log activity.',
       ),
-      '%s unread messages.' => array(
-        '%s unread message.',
-        '%s unread messages.',
+      '%s unread chat messages.' => array(
+        '%s unread chat message.',
+        '%s unread chat messages.',
       ),
       '%s unread notifications.' => array(
         '%s unread notification.',
         '%s unread notifications.',
       ),
-      '%s unresolved issues.' => array(
-        '%s unresolved issue.',
-        '%s unresolved issues.',
+      '%s unresolved setup issues.' => array(
+        '%s unresolved setup issue.',
+        '%s unresolved setup issues.',
       ),
       'Refreshing token, current token expires in %s seconds.' => array(
         'Refreshing token, current token expires in %s second.',
