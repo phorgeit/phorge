@@ -1,5 +1,8 @@
 <?php
 
+/**
+ * Render the Log In button in the top bar
+ */
 final class PhabricatorAuthMainMenuBarExtension
   extends PhabricatorMainMenuBarExtension {
 
@@ -17,6 +20,9 @@ final class PhabricatorAuthMainMenuBarExtension
     return 900;
   }
 
+  /**
+   * @return array<PHUIButtonView>
+   */
   public function buildMainMenus() {
     $viewer = $this->getViewer();
 

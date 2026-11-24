@@ -350,7 +350,6 @@ a.phabricator-core-user-menu .caret:before {
 
 .phabricator-main-menu-alerts {
   display: inline-block;
-  float: left;
   padding: 4px 0;
 }
 

@@ -9,7 +9,7 @@ return array(
   'names' => array(
     'conpherence.pkg.css' => '6b95fabb',
     'conpherence.pkg.js' => 'b9c54e6f',
-    'core.pkg.css' => 'efc956e2',
+    'core.pkg.css' => 'eb8d607e',
     'core.pkg.js' => '1f927b2d',
     'dark-console.pkg.js' => 'fc078065',
     'differential.pkg.css' => '6ecd8cff',
@@ -37,7 +37,7 @@ return array(
     'rsrc/css/aphront/typeahead.css' => 'bd5472d2',
     'rsrc/css/application/almanac/almanac.css' => '2e050f4f',
     'rsrc/css/application/auth/auth.css' => 'c2f23d74',
-    'rsrc/css/application/base/main-menu-view.css' => 'b748c1de',
+    'rsrc/css/application/base/main-menu-view.css' => '2aea00f1',
     'rsrc/css/application/base/notification-menu.css' => '90e445b9',
     'rsrc/css/application/base/phui-theme.css' => '35883b37',
     'rsrc/css/application/base/standard-page-view.css' => '99635e63',
@@ -706,7 +706,7 @@ return array(
     'phabricator-flag-css' => '64dacab2',
     'phabricator-keyboard-shortcut' => 'beca9a7a',
     'phabricator-keyboard-shortcut-manager' => '4c65e1f0',
-    'phabricator-main-menu-view' => 'b748c1de',
+    'phabricator-main-menu-view' => '2aea00f1',
     'phabricator-notification' => 'cf6b743b',
     'phabricator-notification-css' => '2e03c1e0',
     'phabricator-notification-menu-css' => '90e445b9',
@@ -1060,6 +1060,9 @@ return array(
       'javelin-scrollbar',
       'phabricator-title',
       'conpherence-thread-manager',
+    ),
+    '2aea00f1' => array(
+      'phui-theme-css',
     ),
     '2bdadf1a' => array(
       'javelin-behavior',
@@ -1894,9 +1897,6 @@ return array(
     'b6bafedf' => array(
       'javelin-install',
       'javelin-typeahead-source',
-    ),
-    'b748c1de' => array(
-      'phui-theme-css',
     ),
     'b82fc780' => array(
       'javelin-install',

@@ -1,5 +1,8 @@
 <?php
 
+/**
+ * Render the Favorites menu dropdown in the top bar
+ */
 final class PhabricatorFavoritesMainMenuBarExtension
   extends PhabricatorMainMenuBarExtension {
 
@@ -15,6 +18,9 @@ final class PhabricatorFavoritesMainMenuBarExtension
     return 1100;
   }
 
+  /**
+   * @return array<PHUIButtonView>
+   */
   public function buildMainMenus() {
     $viewer = $this->getViewer();
 

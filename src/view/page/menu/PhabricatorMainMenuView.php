@@ -23,31 +23,6 @@ final class PhabricatorMainMenuView extends AphrontView {
     return $this->controller;
   }
 
-  private static function getFavicons() {
-    $refs = array();
-
-    $refs['favicon'] = id(new PhabricatorFaviconRef())
-      ->setWidth(64)
-      ->setHeight(64);
-
-    $refs['message_favicon'] = id(new PhabricatorFaviconRef())
-      ->setWidth(64)
-      ->setHeight(64)
-      ->setEmblems(
-        array(
-          'dot-pink',
-          null,
-          null,
-          null,
-        ));
-
-    id(new PhabricatorFaviconRefQuery())
-      ->withRefs($refs)
-      ->execute();
-
-    return mpull($refs, 'getURI');
-  }
-
   public function render() {
     $viewer = $this->getViewer();
 
@@ -55,18 +30,12 @@ final class PhabricatorMainMenuView extends AphrontView {
 
     $header_id = celerity_generate_unique_node_id();
     $menu_bar = array();
-    $alerts = array();
     $search_button = '';
     $app_button = '';
 
     $is_full = $this->isFullSession($viewer);
 
     if ($is_full) {
-      list($menu, $dropdowns) = $this->renderNotificationMenu();
-      if (array_filter($menu)) {
-        $alerts[] = $menu;
-      }
-      $menu_bar = array_merge($menu_bar, $dropdowns);
       $app_button = $this->renderApplicationMenuButton();
       $search_button = $this->renderSearchMenuButton($header_id);
     } else if (!$viewer->isLoggedIn()) {
@@ -80,15 +49,6 @@ final class PhabricatorMainMenuView extends AphrontView {
       $search_menu = $this->renderPhabricatorSearchMenu();
     } else {
       $search_menu = null;
-    }
-
-    if ($alerts) {
-      $alerts = javelin_tag(
-        'div',
-        array(
-          'class' => 'phabricator-main-menu-alerts',
-        ),
-        $alerts);
     }
 
     $extensions = PhabricatorMainMenuBarExtension::getAllEnabledExtensions();
@@ -150,8 +110,6 @@ final class PhabricatorMainMenuView extends AphrontView {
       array(
         $app_button,
         $search_button,
-        $this->renderPhabricatorLogo(),
-        $alerts,
         $search_menu,
         $menu_bar,
       ));
@@ -268,7 +226,6 @@ final class PhabricatorMainMenuView extends AphrontView {
   }
 
   private function renderPhabricatorSearchMenu() {
-
     $view = new PHUIListView();
     $view->addClass('phabricator-search-menu');
 
@@ -278,364 +235,6 @@ final class PhabricatorMainMenuView extends AphrontView {
     }
 
     return $view;
-  }
-
-  private function renderPhabricatorLogo() {
-    $logo_style = array();
-    $custom_header = PhabricatorCustomLogoConfigType::getLogoImagePHID();
-    if ($custom_header) {
-      $viewer = $this->getViewer();
-      $logo_uri = PhabricatorCustomLogoConfigType::getLogoURI($viewer);
-      $logo_style[] = 'background-size: 40px 40px;';
-      $logo_style[] = 'background-position: 0 0;';
-      $logo_style[] = 'background-image: url('.$logo_uri.')';
-    }
-
-    $logo_node = phutil_tag(
-      'span',
-      array(
-        'class' => 'phabricator-main-menu-project-logo',
-        'style' => implode(' ', $logo_style),
-      ));
-
-    $wordmark_text = PhabricatorCustomLogoConfigType::getLogoWordmark();
-    if (!phutil_nonempty_string($wordmark_text)) {
-      $wordmark_text = PlatformSymbols::getPlatformServerName();
-    }
-
-    $wordmark_node = phutil_tag(
-      'span',
-      array(
-        'class' => 'phabricator-wordmark',
-      ),
-      $wordmark_text);
-
-    return phutil_tag(
-      'a',
-      array(
-        'class' => 'phabricator-main-menu-brand',
-        'href'  => '/',
-      ),
-      array(
-        javelin_tag(
-          'span',
-          array(
-            'aural' => true,
-          ),
-          pht('Home')),
-        $logo_node,
-        $wordmark_node,
-      ));
-  }
-
-  private function renderNotificationMenu() {
-    $viewer = $this->getViewer();
-
-    require_celerity_resource('phabricator-notification-css');
-    require_celerity_resource('phabricator-notification-menu-css');
-
-    $container_classes = array('alert-notifications');
-
-    $dropdown_query = id(new AphlictDropdownDataQuery())
-      ->setViewer($viewer);
-    $dropdown_data = $dropdown_query->execute();
-
-    $message_tag = '';
-    $message_notification_dropdown = '';
-    $conpherence_app = PhabricatorConpherenceApplication::class;
-    $conpherence_data = $dropdown_data[$conpherence_app];
-    if ($conpherence_data['isInstalled']) {
-      $message_id = celerity_generate_unique_node_id();
-      $message_count_id = celerity_generate_unique_node_id();
-      $message_dropdown_id = celerity_generate_unique_node_id();
-
-      $message_count_number = $conpherence_data['rawCount'];
-
-      $message_count_tag = phutil_tag(
-        'span',
-        array(
-          'id'    => $message_count_id,
-          'class' => 'phabricator-main-menu-message-count',
-          'aria-hidden' => 'true',
-        ),
-        $conpherence_data['count']);
-
-      $message_icon_tag = javelin_tag(
-        'span',
-        array(
-          'class' => 'phabricator-main-menu-message-icon phui-icon-view '.
-                     'phui-font-fa fa-comments',
-          'sigil' => 'menu-icon',
-        ),
-        '');
-
-      if ($message_count_number) {
-        $container_classes[] = 'message-unread';
-      }
-
-      $message_tag = phutil_tag(
-        'a',
-        array(
-          'href'  => '/conpherence/',
-          'class' => implode(' ', $container_classes),
-          'id'    => $message_id,
-          'aria-label' => pht(
-            '%s unread chat messages.',
-            new PhutilNumber($message_count_number)),
-        ),
-        array(
-          $message_icon_tag,
-          $message_count_tag,
-        ));
-
-      Javelin::initBehavior(
-        'aphlict-dropdown',
-        array(
-          'bubbleID'    => $message_id,
-          'countID'     => $message_count_id,
-          'dropdownID'  => $message_dropdown_id,
-          'loadingText' => pht('Loading...'),
-          'uri'         => '/conpherence/panel/',
-          'countType'   => $conpherence_data['countType'],
-          'countNumber' => $message_count_number,
-          'unreadClass' => 'message-unread',
-        ) + self::getFavicons());
-
-      $message_notification_dropdown = javelin_tag(
-        'div',
-        array(
-          'id'    => $message_dropdown_id,
-          'class' => 'phabricator-notification-menu',
-          'sigil' => 'phabricator-notification-menu',
-          'style' => 'display: none;',
-        ),
-        '');
-    }
-
-    $bubble_tag = '';
-    $notification_dropdown = '';
-    $notification_app = PhabricatorNotificationsApplication::class;
-    $notification_data = $dropdown_data[$notification_app];
-    if ($notification_data['isInstalled']) {
-      $count_id = celerity_generate_unique_node_id();
-      $dropdown_id = celerity_generate_unique_node_id();
-      $bubble_id = celerity_generate_unique_node_id();
-
-      $count_number = $notification_data['rawCount'];
-
-      $count_tag = phutil_tag(
-        'span',
-        array(
-          'id'    => $count_id,
-          'class' => 'phabricator-main-menu-alert-count',
-          'aria-hidden' => 'true',
-        ),
-        $notification_data['count']);
-
-      $icon_tag = javelin_tag(
-        'span',
-        array(
-          'class' => 'phabricator-main-menu-alert-icon phui-icon-view '.
-                     'phui-font-fa fa-bell',
-          'sigil' => 'menu-icon',
-        ),
-        '');
-
-      if ($count_number) {
-        $container_classes[] = 'alert-unread';
-      }
-
-      $bubble_tag = phutil_tag(
-        'a',
-        array(
-          'href'  => '/notification/',
-          'class' => implode(' ', $container_classes),
-          'id'    => $bubble_id,
-          'aria-label' => pht(
-            '%s unread notifications.',
-            new PhutilNumber($count_number)),
-        ),
-        array($icon_tag, $count_tag));
-
-      Javelin::initBehavior(
-        'aphlict-dropdown',
-        array(
-          'bubbleID'    => $bubble_id,
-          'countID'     => $count_id,
-          'dropdownID'  => $dropdown_id,
-          'loadingText' => pht('Loading...'),
-          'uri'         => '/notification/panel/',
-          'countType'   => $notification_data['countType'],
-          'countNumber' => $count_number,
-          'unreadClass' => 'alert-unread',
-        ) + self::getFavicons());
-
-      $notification_dropdown = javelin_tag(
-        'div',
-        array(
-          'id'    => $dropdown_id,
-          'class' => 'phabricator-notification-menu',
-          'sigil' => 'phabricator-notification-menu',
-          'style' => 'display: none;',
-        ),
-        '');
-    }
-
-    // Admin Level Urgent Notification Channel
-    $setup_tag = '';
-    $setup_notification_dropdown = '';
-    if ($viewer && $viewer->getIsAdmin()) {
-      $open = PhabricatorSetupCheck::getOpenSetupIssueKeys();
-      if ($open) {
-        $setup_id = celerity_generate_unique_node_id();
-        $setup_count_id = celerity_generate_unique_node_id();
-        $setup_dropdown_id = celerity_generate_unique_node_id();
-
-        $setup_count_number = count($open);
-
-        $setup_count_tag = phutil_tag(
-          'span',
-          array(
-            'id'    => $setup_count_id,
-            'class' => 'phabricator-main-menu-setup-count',
-            'aria-hidden' => 'true',
-          ),
-          $setup_count_number);
-
-        $setup_icon_tag = javelin_tag(
-          'span',
-          array(
-            'class' => 'phabricator-main-menu-setup-icon phui-icon-view '.
-                       'phui-font-fa fa-exclamation-circle',
-            'sigil' => 'menu-icon',
-          ),
-          '');
-
-        if ($setup_count_number) {
-          $container_classes[] = 'setup-unread';
-        }
-
-        $setup_tag = phutil_tag(
-          'a',
-          array(
-            'href'  => '/config/issue/',
-            'class' => implode(' ', $container_classes),
-            'id'    => $setup_id,
-            'aria-label' => pht(
-              '%s unresolved setup issues.',
-              new PhutilNumber($setup_count_number)),
-          ),
-          array(
-            $setup_icon_tag,
-            $setup_count_tag,
-          ));
-
-        Javelin::initBehavior(
-          'aphlict-dropdown',
-          array(
-            'bubbleID'    => $setup_id,
-            'countID'     => $setup_count_id,
-            'dropdownID'  => $setup_dropdown_id,
-            'loadingText' => pht('Loading...'),
-            'uri'         => '/config/issue/panel/',
-            'countType'   => null,
-            'countNumber' => null,
-            'unreadClass' => 'setup-unread',
-          ) + self::getFavicons());
-
-        $setup_notification_dropdown = javelin_tag(
-          'div',
-          array(
-            'id'    => $setup_dropdown_id,
-            'class' => 'phabricator-notification-menu',
-            'sigil' => 'phabricator-notification-menu',
-            'style' => 'display: none;',
-          ),
-          '');
-      }
-    }
-
-    $user_dropdown = null;
-    $user_tag = null;
-    if ($viewer->isLoggedIn()) {
-      if (!$viewer->getIsEmailVerified()) {
-        $bubble_id = celerity_generate_unique_node_id();
-        $count_id = celerity_generate_unique_node_id();
-        $dropdown_id = celerity_generate_unique_node_id();
-
-        $settings_uri = id(new PhabricatorEmailAddressesSettingsPanel())
-          ->setViewer($viewer)
-          ->setUser($viewer)
-          ->getPanelURI();
-
-        $user_icon = javelin_tag(
-          'span',
-          array(
-            'class' => 'phabricator-main-menu-setup-icon phui-icon-view '.
-                       'phui-font-fa fa-user',
-            'sigil' => 'menu-icon',
-          ));
-
-        $user_count = javelin_tag(
-          'span',
-          array(
-            'class' => 'phabricator-main-menu-setup-count',
-            'id' => $count_id,
-            'aria-hidden' => 'true',
-          ),
-          1);
-
-        $user_tag = phutil_tag(
-          'a',
-          array(
-            'href' => $settings_uri,
-            'class' => 'setup-unread',
-            'id' => $bubble_id,
-            'aria-label' => pht('Unresolved account setup issue'),
-          ),
-          array(
-            $user_icon,
-            $user_count,
-          ));
-
-        Javelin::initBehavior(
-          'aphlict-dropdown',
-          array(
-            'bubbleID' => $bubble_id,
-            'countID' => $count_id,
-            'dropdownID' => $dropdown_id,
-            'loadingText' => pht('Loading...'),
-            'uri' => '/settings/issue/',
-            'unreadClass' => 'setup-unread',
-          ));
-
-        $user_dropdown = javelin_tag(
-          'div',
-          array(
-            'id'    => $dropdown_id,
-            'class' => 'phabricator-notification-menu',
-            'sigil' => 'phabricator-notification-menu',
-            'style' => 'display: none;',
-          ));
-      }
-    }
-
-    $dropdowns = array(
-      $notification_dropdown,
-      $message_notification_dropdown,
-      $setup_notification_dropdown,
-      $user_dropdown,
-    );
-
-    return array(
-      array(
-        $bubble_tag,
-        $message_tag,
-        $setup_tag,
-        $user_tag,
-      ),
-      $dropdowns,
-    );
   }
 
   private function isFullSession(PhabricatorUser $viewer) {

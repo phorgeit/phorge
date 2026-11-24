@@ -1,5 +1,8 @@
 <?php
 
+/**
+ * Add an element to the top bar
+ */
 abstract class PhabricatorMainMenuBarExtension extends Phobject {
 
   private $viewer;
@@ -82,6 +85,9 @@ abstract class PhabricatorMainMenuBarExtension extends Phobject {
     return 1000;
   }
 
+  /**
+   * @return array<AphrontView>
+   */
   abstract public function buildMainMenus();
 
   final public static function getAllExtensions() {
