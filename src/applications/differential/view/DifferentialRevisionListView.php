@@ -57,7 +57,7 @@ final class DifferentialRevisionListView extends AphrontView {
   }
 
   /**
-   * @return PHUIObjectItemListView
+   * @return PHUIObjectItemListView|PHUIObjectBoxView
    */
   public function render() {
     $viewer = $this->getViewer();
@@ -203,11 +203,17 @@ final class DifferentialRevisionListView extends AphrontView {
       } else {
         $list->setHeaderText($this->header);
       }
-    } else {
-      $list->setHeader($this->header);
-    }
 
-    return $list;
+      return $list;
+
+    } else {
+      $header = id(new PHUIHeaderView())
+        ->setHeader($this->header);
+
+      return id(new PHUIObjectBoxView())
+        ->setHeader($header)
+        ->setObjectList($list);
+    }
   }
 
   private function renderRevisionSize(DifferentialRevision $revision) {

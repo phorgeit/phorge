@@ -32,6 +32,9 @@ final class PHUIObjectItemListView extends AphrontTagView {
     return $this;
   }
 
+  /**
+   * @deprecated Do not use. Creates invalid HTML (a h1 element inside of ul).
+   */
   public function setHeader($header) {
     $this->header = $header;
     return $this;
