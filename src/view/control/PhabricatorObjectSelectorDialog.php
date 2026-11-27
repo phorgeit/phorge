@@ -127,17 +127,23 @@ final class PhabricatorObjectSelectorDialog extends Phobject {
         'id'     => $search_id,
       ),
       phutil_tag(
-        'table',
+        'div',
         array('class' => 'phabricator-object-selector-search'),
         phutil_tag('tr', array(), array(
           phutil_tag(
-            'td',
+            'div',
             array('class' => 'phabricator-object-selector-search-filter'),
             phutil_tag('select', array('id' => $filter_id), $options)),
           phutil_tag(
-            'td',
+            'div',
             array('class' => 'phabricator-object-selector-search-text'),
-            phutil_tag('input', array('id' => $query_id, 'type' => 'text'))),
+            phutil_tag(
+              'input',
+              array(
+                'id' => $query_id,
+                'type' => 'text',
+                'placeholder' => pht('Type the name of an object...'),
+              ))),
         ))));
 
     $result_box = phutil_tag(
