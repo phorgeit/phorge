@@ -177,7 +177,7 @@ JX.behavior('phabricator-object-selector', function(config) {
       .setData({
         filter: JX.$(config.filter).value,
         exclude: config.exclude,
-        query: JX.$(config.query).value
+        query: JX.$(config.query).value.trimStart()
       })
       .send();
   }

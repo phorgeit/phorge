@@ -1,5 +1,9 @@
 <?php
 
+/**
+ * Dialog which lists objects to select/set/remove and/or selected, e.g. for
+ * "Browse Projects" or "Edit Parent Tasks"
+ */
 final class PhabricatorObjectSelectorDialog extends Phobject {
 
   private $user;
@@ -94,6 +98,9 @@ final class PhabricatorObjectSelectorDialog extends Phobject {
     return $this->maximumSelectionSize;
   }
 
+  /**
+   * @return AphrontDialogView
+   */
   public function buildDialog() {
     $user = $this->user;
 
