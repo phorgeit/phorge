@@ -154,6 +154,10 @@
   font-weight: bold;
 }
 
+.pholio-drop-remove::after{
+  content: "\00d7";
+}
+
 .pholio-drag-handle {
   position: absolute;
   height: 100%;

@@ -118,12 +118,13 @@ final class PholioUploadedImageView extends AphrontView {
 
   private function renderRemoveElement() {
     return javelin_tag(
-      'a',
+      'button',
       array(
-        'class' => 'button button-grey',
+        'class' => 'button button-grey pholio-drop-remove',
         'sigil' => 'pholio-drop-remove',
+        'aria-label' => pht('Remove image from mock'),
       ),
-      'X');
+      null);
   }
 
 }
