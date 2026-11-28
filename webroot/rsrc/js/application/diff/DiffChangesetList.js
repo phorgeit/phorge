@@ -13,7 +13,6 @@
  *           phuix-action-list-view
  *           phuix-button-view
  *           phuix-dropdown-menu
- *           phuix-icon-view
  *           phabricator-diff-changeset
  *           phabricator-diff-tree-view
  *           phabricator-keyboard-shortcut
@@ -1972,9 +1971,6 @@ JX.install('DiffChangesetList', {
 
       var buttons_view = JX.$N('div', buttons_attrs, buttons_list);
 
-      var icon = new JX.PHUIXIconView()
-        .setIcon(changeset.getIcon())
-        .getNode();
       JX.DOM.setContent(node, [buttons_view, path_view]);
 
       document.body.appendChild(node);
