@@ -85,9 +85,7 @@ final class PHUIColorPalletteExample extends PhabricatorUIExample {
 
 
     $c_column = array();
-    $url = array();
     foreach ($colors as $color => $name) {
-      $url[] = $color;
       $c_column[] = phutil_tag(
         'div',
         array(

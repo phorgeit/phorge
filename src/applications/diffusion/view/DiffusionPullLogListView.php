@@ -17,12 +17,6 @@ final class DiffusionPullLogListView extends AphrontView {
     $events = $this->logs;
     $viewer = $this->getViewer();
 
-    $handle_phids = array();
-    foreach ($events as $event) {
-      if ($event->getPullerPHID()) {
-        $handle_phids[] = $event->getPullerPHID();
-      }
-    }
     // Only administrators can view remote addresses.
     $remotes_visible = $viewer->getIsAdmin();
 

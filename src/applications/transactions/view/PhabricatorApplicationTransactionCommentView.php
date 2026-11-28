@@ -390,7 +390,6 @@ final class PhabricatorApplicationTransactionCommentView
     $comment_actions = $this->getCommentActions();
     if ($comment_actions) {
       $action_map = array();
-      $type_map = array();
 
       $comment_actions = mpull($comment_actions, null, 'getKey');
 
@@ -433,7 +432,6 @@ final class PhabricatorApplicationTransactionCommentView
           'buttonText' => $comment_action->getSubmitButtonText(),
         );
 
-        $type_map[$key] = $comment_action;
       }
 
       $options = $this->newCommentActionOptions($action_map);

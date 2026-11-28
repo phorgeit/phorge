@@ -330,14 +330,6 @@ final class PhabricatorStandardPageView extends PhabricatorBarePageView
     if ($console) {
       require_celerity_resource('aphront-dark-console-css');
 
-      $headers = array();
-      if (DarkConsoleXHProfPluginAPI::isProfilerStarted()) {
-        $headers[DarkConsoleXHProfPluginAPI::getProfilerHeader()] = 'page';
-      }
-      if (DarkConsoleServicesPlugin::isQueryAnalyzerRequested()) {
-        $headers[DarkConsoleServicesPlugin::getQueryAnalyzerHeader()] = true;
-      }
-
       Javelin::initBehavior(
         'dark-console',
         $this->getConsoleConfig());

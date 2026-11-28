@@ -35,10 +35,6 @@ final class PhabricatorSettingsIssueController
 
       $items = array();
       foreach ($issues as $issue) {
-        $classes = array();
-        $classes[] = 'phabricator-notification';
-        $classes[] = 'phabricator-notification-unread';
-
         $uri = $issue['uri'];
         $title = $issue['title'];
         $summary = $issue['summary'];

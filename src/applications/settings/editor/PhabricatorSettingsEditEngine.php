@@ -181,10 +181,7 @@ final class PhabricatorSettingsEditEngine
     }
 
     $pages = array();
-    $uris = array();
     foreach ($panels as $key => $panel) {
-      $uris[$key] = $panel->getPanelURI();
-
       $page = $panel->newEditEnginePage();
       if (!$page) {
         continue;

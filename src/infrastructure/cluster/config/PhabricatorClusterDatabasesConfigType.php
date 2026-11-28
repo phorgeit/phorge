@@ -20,7 +20,6 @@ final class PhabricatorClusterDatabasesConfigType
       }
     }
 
-    $masters = array();
     $map = array();
     foreach ($value as $index => $spec) {
       try {
@@ -65,10 +64,6 @@ final class PhabricatorClusterDatabasesConfigType
               $spec['role'],
               'master',
               'replica'));
-      }
-
-      if ($role === 'master') {
-        $masters[] = $host;
       }
 
       // We can't guarantee that you didn't just give the same host two
