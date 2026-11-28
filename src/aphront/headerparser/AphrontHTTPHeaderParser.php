@@ -6,7 +6,6 @@ final class AphrontHTTPHeaderParser extends Phobject {
   private $content;
 
   public function parseRawHeader($raw_header) {
-    $this->name = null;
     $this->content = null;
 
     $parts = explode(':', $raw_header, 2);
