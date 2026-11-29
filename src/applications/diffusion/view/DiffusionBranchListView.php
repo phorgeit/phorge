@@ -77,6 +77,7 @@ final class DiffusionBranchListView extends DiffusionView {
               ->setTag('a')
               ->setIcon('fa-balance-scale')
               ->setToolTip(pht('Compare'))
+              ->setAuralLabel(pht('Compare'))
               ->setButtonType(PHUIButtonView::BUTTONTYPE_SIMPLE)
               ->setWorkflow(true)
               ->setHref($compare_uri));
@@ -95,6 +96,7 @@ final class DiffusionBranchListView extends DiffusionView {
           ->setHref($browse_href)
           ->setTag('a')
           ->setTooltip(pht('Browse'))
+          ->setAuralLabel(pht('Browse'))
           ->setButtonType(PHUIButtonView::BUTTONTYPE_SIMPLE));
 
       $commit_link = $repository->getCommitURI(
