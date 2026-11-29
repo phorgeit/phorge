@@ -48,6 +48,7 @@ abstract class DiffusionView extends AphrontView {
       'a',
       array(
         'href' => $href,
+        'aria-label' => pht('History'),
         'class' => 'diffusion-link-icon',
         'sigil' => 'has-tooltip',
         'meta' => array(
