@@ -57,7 +57,7 @@ final class DifferentialRevisionListView extends AphrontView {
   }
 
   /**
-   * @return PHUIObjectItemListView|PHUIObjectBoxView
+   * @return PHUIObjectBoxView
    */
   public function render() {
     $viewer = $this->getViewer();

@@ -937,7 +937,7 @@ final class DiffusionBrowseController extends DiffusionController {
 
     $results = $engine->executeQueryAndRender($query);
     $list = $results->getContent();
-    if ($list->isEmpty()) {
+    if ($list->getObjectList()->isEmpty()) {
       return null;
     }
 
