@@ -81,7 +81,7 @@ div.phui-property-list-stacked .phui-property-list-properties
 
 .phui-property-list-section-header {
   color: {$bluetext};
-  padding: 16px 4px 0px;
+  padding: 16px 4px 0;
   text-transform: uppercase;
   font-weight: 700;
   border-color: {$thinblueborder};
@@ -114,7 +114,7 @@ div.phui-property-list-stacked .phui-property-list-properties
 }
 
 .phui-property-list-raw-content {
-  padding: 0px;
+  padding: 0;
   overflow: hidden;
 }
 
@@ -128,7 +128,7 @@ div.phui-property-list-stacked .phui-property-list-properties
 .device-desktop .phui-header-view
   + .phabricator-action-list-view
   + .phui-property-list-view {
-  margin-top: 0px;
+  margin-top: 0;
 }
 
 

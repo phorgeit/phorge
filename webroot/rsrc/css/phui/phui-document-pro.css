@@ -356,7 +356,7 @@ span.visual-only.phui-icon-view.phui-font-fa.fa-users {
   div.phui-list-sidenav.phui-document-toc-list {
     top: -16px;
     margin-top: 23px;
-    box-shadow: 0px 0px;
+    box-shadow: 0 0;
     overflow-y: auto;
     max-height: calc(100vh - 120px);
     border: solid 1px {$lightgreyborder};
@@ -381,7 +381,7 @@ span.visual-only.phui-icon-view.phui-font-fa.fa-users {
 
   div.phui-document-toc-container {
     position: sticky;
-    left: 0px;
+    left: 0;
     top: 0;
     margin-left: 32px;
   }
@@ -398,7 +398,7 @@ span.visual-only.phui-icon-view.phui-font-fa.fa-users {
 
   div.phui-document-view-pro div.phui-document-toc-content
   span.visual-only.phui-icon-view.phui-font-fa {
-    text-indent: 0px;
+    text-indent: 0;
   }
 
   div.phui-document-view-pro .phui-info-view {

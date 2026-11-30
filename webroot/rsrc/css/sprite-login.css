@@ -19,27 +19,27 @@ only screen and (min-resolution: 1.5dppx) {
 
 
 .login-Amazon {
-  background-position: 0px 0px;
+  background-position: 0 0;
 }
 
 .login-Asana {
-  background-position: -29px 0px;
+  background-position: -29px 0;
 }
 
 .login-Bitbucket {
-  background-position: -58px 0px;
+  background-position: -58px 0;
 }
 
 .login-Disqus {
-  background-position: -87px 0px;
+  background-position: -87px 0;
 }
 
 .login-Facebook {
-  background-position: -116px 0px;
+  background-position: -116px 0;
 }
 
 .login-Generic {
-  background-position: 0px -29px;
+  background-position: 0 -29px;
 }
 
 .login-Github {
@@ -59,7 +59,7 @@ only screen and (min-resolution: 1.5dppx) {
 }
 
 .login-LDAP {
-  background-position: 0px -58px;
+  background-position: 0 -58px;
 }
 
 .login-MediaWiki {
@@ -75,7 +75,7 @@ only screen and (min-resolution: 1.5dppx) {
 }
 
 .login-Phorge {
-  background-position: 0px -87px;
+  background-position: 0 -87px;
 }
 
 .login-Slack {
@@ -91,7 +91,7 @@ only screen and (min-resolution: 1.5dppx) {
 }
 
 .login-TwitchTV {
-  background-position: 0px -116px;
+  background-position: 0 -116px;
 }
 
 .login-Twitter {

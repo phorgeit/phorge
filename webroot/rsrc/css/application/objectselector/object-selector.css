@@ -103,7 +103,7 @@
   padding: 4px;
   background: {$lightgreybackground};
   border: solid {$blueborder};
-  border-width: 1px 0px;
+  border-width: 1px 0;
 }
 
 .phabricator-object-selector-current {

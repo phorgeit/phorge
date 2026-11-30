@@ -19,27 +19,27 @@ only screen and (min-resolution: 1.5dppx) {
 
 
 .tokens-coin-1 {
-  background-position: 0px 0px;
+  background-position: 0 0;
 }
 
 .tokens-coin-2 {
-  background-position: -19px 0px;
+  background-position: -19px 0;
 }
 
 .tokens-coin-3 {
-  background-position: -38px 0px;
+  background-position: -38px 0;
 }
 
 .tokens-coin-4 {
-  background-position: -57px 0px;
+  background-position: -57px 0;
 }
 
 .tokens-emoji-1 {
-  background-position: -76px 0px;
+  background-position: -76px 0;
 }
 
 .tokens-emoji-2 {
-  background-position: 0px -19px;
+  background-position: 0 -19px;
 }
 
 .tokens-emoji-3 {
@@ -59,7 +59,7 @@ only screen and (min-resolution: 1.5dppx) {
 }
 
 .tokens-emoji-7 {
-  background-position: 0px -38px;
+  background-position: 0 -38px;
 }
 
 .tokens-emoji-8 {
@@ -79,7 +79,7 @@ only screen and (min-resolution: 1.5dppx) {
 }
 
 .tokens-like-2 {
-  background-position: 0px -57px;
+  background-position: 0 -57px;
 }
 
 .tokens-medal-1 {
@@ -99,7 +99,7 @@ only screen and (min-resolution: 1.5dppx) {
 }
 
 .tokens-misc-1 {
-  background-position: 0px -76px;
+  background-position: 0 -76px;
 }
 
 .tokens-misc-2 {

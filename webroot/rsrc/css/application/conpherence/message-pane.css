@@ -10,7 +10,7 @@
   left: 240px;
   right: 240px;
   top: 115px;
-  bottom: 0px;
+  bottom: 0;
   min-width: 300px;
   width: auto;
 }
@@ -208,7 +208,7 @@
 }
 
 .conpherence-transaction-view {
-  padding: 2px 0px;
+  padding: 2px 0;
   margin: 4px 20px;
   background-size: 100%;
   min-height: auto;
@@ -260,7 +260,7 @@
 .conpherence-transaction-view.date-marker .date {
   left: 40px;
   font-size: {$normalfontsize};
-  padding: 0px 4px;
+  padding: 0 4px;
 }
 
 .device .conpherence-transaction-view.date-marker .date {

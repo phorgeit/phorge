@@ -579,7 +579,7 @@ var.remarkup-assist-textarea {
   height: 18px;
   margin: 7px 6px;
 
-  width: 0px;
+  width: 0;
   border-right: 1px solid {$lightgreyborder};
 }
 
@@ -806,7 +806,7 @@ var.remarkup-assist-textarea {
   left: 64px;
   right: 64px;
   border-radius: 3px;
-  box-shadow: 0px 4px 32px #555;
+  box-shadow: 0 4px 32px #555;
 }
 
 .remarkup-control-fullscreen-mode .remarkup-assist-button {

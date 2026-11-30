@@ -104,7 +104,7 @@
 }
 
 .phui-hovercard-wrapper .hovercard-task-view {
-  box-shadow: 0px 4px 16px rgba(0,0,0,.2);
+  box-shadow: 0 4px 16px rgba(0,0,0,.2);
 }
 
 .hovercard-task-view .phui-oi-disabled.phui-workcard {
@@ -120,7 +120,7 @@
 }
 
 .phui-hovercard-object-type .phui-crumb-divider {
-  margin: 0px 6px;
+  margin: 0 6px;
 }
 
 .phui-hovercard-object-type .phabricator-handle-tag-list {

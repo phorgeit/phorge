@@ -10,7 +10,7 @@
 
 .phabricator-chromeless-page .phabricator-standard-page {
   background: transparent;
-  border-width: 0px;
+  border-width: 0;
 }
 
 .phabricator-standard-page-body {

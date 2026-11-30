@@ -32,8 +32,8 @@
 }
 
 .phui-button-bar .phui-button-bar-first {
-  border-top-right-radius: 0px;
-  border-bottom-right-radius: 0px;
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
 }
 
 .phui-button-bar .phui-button-bar-middle {
@@ -43,8 +43,8 @@
 
 .phui-button-bar .phui-button-bar-last {
   border-left: none;
-  border-top-left-radius: 0px;
-  border-bottom-left-radius: 0px;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
 }
 
 .phui-button-bar .button.simple:hover {

@@ -122,7 +122,7 @@ body .phui-main-column .ponder-question-content .ponder-answer-view
 .ponder-question-content div.ponder-question-add-comment-view
   div.phui-box.phui-object-box.remarkup-assist-pinned {
     margin-right: 0;
-    margin-left: 0px;
+    margin-left: 0;
 }
 .device .ponder-question-content div.ponder-question-add-comment-view
   div.phui-box.phui-object-box {

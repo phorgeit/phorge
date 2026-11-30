@@ -31,7 +31,7 @@ body.device .phui-box.phui-object-box.phui-comment-form-view {
 .device-desktop .phui-comment-form-view .phui-comment-image {
   width: 50px;
   height: 50px;
-  top: 0px;
+  top: 0;
   left: -62px;
 }
 
@@ -92,7 +92,7 @@ body.device .phui-box.phui-object-box.phui-comment-form-view {
 .phui-comment-action {
   background-color: rgba({$alphablue}, .1);
   border-radius: 3px;
-  margin: 0px 16px 8px;
+  margin: 0 16px 8px;
   padding: 6px;
 }
 
@@ -121,7 +121,7 @@ body.device .phui-box.phui-object-box.phui-comment-form-view {
 }
 
 .device-phone .phui-comment-form-view .phui-comment-submit-control {
-  margin: 0px;
+  margin: 0;
   padding: 6px 8px 8px;
 }
 

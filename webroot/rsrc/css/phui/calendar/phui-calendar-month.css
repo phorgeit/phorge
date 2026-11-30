@@ -80,7 +80,7 @@ table.phui-calendar-view td.phui-calendar-month-number {
   border-radius: 50%;
   text-align: center;
   vertical-align: middle;
-  padding: 4px 2px 0px 2px;
+  padding: 4px 2px 0 2px;
   margin: 0 auto;
 }
 
@@ -127,7 +127,7 @@ table.phui-calendar-view td.phui-calendar-month-number {
 }
 
 .phui-calendar-today-slot.last-weekday {
-  right: 0px;
+  right: 0;
 }
 
 .phui-calendar-this-week .phui-calendar-today-slot {
@@ -173,7 +173,7 @@ li.phui-calendar-viewer-invited.all-day {
 }
 
 .phui-calendar-view .phui-calendar-list li {
-  padding: 0px 4px;
+  padding: 0 4px;
 }
 
 .phui-calendar-view .phui-calendar-list li a {
@@ -190,7 +190,7 @@ li.phui-calendar-viewer-invited.all-day {
 
 .phui-calendar-list-item-icon {
   display: block;
-  left: 0px;
+  left: 0;
 }
 
 .phui-calendar-view li.phui-calendar-list-item .phui-calendar-list-title {
@@ -206,7 +206,7 @@ li.phui-calendar-viewer-invited.all-day {
 .phui-calendar-view li.phui-calendar-list-item .phui-calendar-list-time {
   position: absolute;
   top: 0;
-  right: 0px;
+  right: 0;
   padding: 0;
   width: 60px;
   color: {$lightgreytext};

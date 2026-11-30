@@ -73,7 +73,7 @@
 }
 
 .device .conpherence-role-list .conpherence-menu-pane {
-  top: 0px;
+  top: 0;
 }
 
 .device .conpherence-role-thread .conpherence-menu-pane {
@@ -86,7 +86,7 @@
 
 .conpherence-content-pane {
   display: none;
-  margin-left: 0px;
+  margin-left: 0;
   position: relative;
 }
 
