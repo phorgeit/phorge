@@ -13,6 +13,7 @@
  *           phuix-action-list-view
  *           phuix-button-view
  *           phuix-dropdown-menu
+ *           phuix-icon-view
  *           phabricator-diff-changeset
  *           phabricator-diff-tree-view
  *           phabricator-keyboard-shortcut
@@ -1955,6 +1956,10 @@ JX.install('DiffChangesetList', {
       } else {
         JX.DOM.hide(done_button.getNode());
       }
+
+      var icon = new JX.PHUIXIconView()
+        .setIcon(changeset.getIcon())
+        .getNode();
 
       var path_view = [icon, ' ', changeset.getDisplayPath()];
 
