@@ -16,6 +16,10 @@
   margin-top: 1px;
 }
 
+div.phui-curtain-object-ref-view {
+  display: flex;
+}
+
 .phui-curtain-object-ref-view-image-cell {
   min-width: 32px;
   padding-bottom: 24px;
@@ -58,11 +62,11 @@
 
 .phui-curtain-object-ref-view-without-content >
   .phui-curtain-object-ref-view-title-cell {
-  vertical-align: middle;
+  align-items: center;
+  margin-top: 3px;
 }
 
-.phui-curtain-object-ref-view-with-content >
-  .phui-curtain-object-ref-view-image-cell > a {
+.phui-curtain-object-ref-view-with-content.phui-curtain-object-ref-view-image-cell > a {
   margin-top: 4px;
 }
 

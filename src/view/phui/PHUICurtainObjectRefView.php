@@ -60,24 +60,27 @@ final class PHUICurtainObjectRefView
 
     $viewer = $this->getViewer();
 
-    $more_rows = array();
+    $title_view = $this->newTitle();
+    $title_cell = phutil_tag(
+      'div',
+      array(
+        'class' => 'phui-curtain-object-ref-view-title-cell',
+      ),
+      $title_view);
 
     $epoch = $this->epoch;
+    $epoch_cell = null;
     if ($epoch !== null) {
       $epoch_view = phabricator_dual_datetime($epoch, $viewer);
-
-      $epoch_cells = array();
-
-      $epoch_cells[] = phutil_tag(
-        'td',
+      $epoch_cell = phutil_tag(
+        'div',
         array(
           'class' => 'phui-curtain-object-ref-view-epoch-cell',
         ),
         $epoch_view);
-
-      $more_rows[] = phutil_tag('tr', array(), $epoch_cells);
     }
 
+    $exiled_cell = null;
     if ($this->exiled) {
       if ($this->exileNote !== false) {
         $exile_note = $this->exileNote;
@@ -90,69 +93,46 @@ final class PHUICurtainObjectRefView
         ' ',
         $exile_note,
       );
-
-      $exiled_cells = array();
-      $exiled_cells[] = phutil_tag(
-        'td',
+      $exiled_cell = phutil_tag(
+        'div',
         array(
           'class' => 'phui-curtain-object-ref-view-exiled-cell',
         ),
         $exiled_view);
-
-      $more_rows[] = phutil_tag('tr', array(), $exiled_cells);
     }
 
-    $header_cells = array();
+    if (!$epoch_cell && !$exiled_cell) {
+      $upper_row_class = 'phui-curtain-object-ref-view-without-content';
+    } else {
+      $upper_row_class = 'phui-curtain-object-ref-view-with-content';
+    }
 
     $image_view = $this->newImage();
-
-    if ($more_rows) {
-      $row_count = 1 + count($more_rows);
-    } else {
-      $row_count = null;
-    }
-
-    $header_cells[] = phutil_tag(
-      'td',
+    $image_cell = phutil_tag(
+      'div',
       array(
-        'rowspan' => $row_count,
-        'class' => 'phui-curtain-object-ref-view-image-cell',
+        'class' => 'phui-curtain-object-ref-view-image-cell'.' '.
+          $upper_row_class,
       ),
       $image_view);
 
-    $title_view = $this->newTitle();
-
-    $header_cells[] = phutil_tag(
-      'td',
+    $text_cell = phutil_tag(
+      'div',
       array(
-        'class' => 'phui-curtain-object-ref-view-title-cell',
+        'class' => 'phui-curtain-object-ref-view-content-cell'.' '.
+          $upper_row_class,
       ),
-      $title_view);
-
-    $rows = array();
-
-    if (!$more_rows) {
-      $title_row_class = 'phui-curtain-object-ref-view-without-content';
-    } else {
-      $title_row_class = 'phui-curtain-object-ref-view-with-content';
-    }
-
-    $rows[] = phutil_tag(
-      'tr',
       array(
-        'class' => $title_row_class,
-      ),
-      $header_cells);
-
-    $body = phutil_tag(
-      'tbody',
-      array(),
-      array(
-        $rows,
-        $more_rows,
+        $title_cell,
+        $epoch_cell,
+        $exiled_cell,
       ));
 
-    return phutil_tag('table', array(), $body);
+    return array(
+      $image_cell,
+      $text_cell,
+    );
+
   }
 
   private function newTitle() {
