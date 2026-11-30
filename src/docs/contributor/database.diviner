@@ -219,4 +219,4 @@ your patch from this database table, and test your patch again by running
 See Also
 ========
 
-  - @{class:LiskDAO}
+  - @{article:Data Access Objects (Lisk)}

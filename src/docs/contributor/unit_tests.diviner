@@ -84,3 +84,23 @@ in a number of ways. From best to worst:
     `self::PHABRICATOR_TESTCONFIG_ISOLATE_LISK => false` in the configuration
     dictionary you return. This will disable isolation entirely. STRONGLY NOT
     RECOMMENDED.
+
+= Environment Configuration Isolation =
+
+For testing the system under varying configurations, use
+@{method:PhabricatorEnv::beginScopedEnv} to create a temporary, mutable
+environment. The method returns a scope-guard object which restores
+the environment when it is destroyed. For example:
+
+```lang=php
+  public function testExample() {
+    $env = PhabricatorEnv::beginScopedEnv();
+    $env->overrideEnv('some.key', 'new-value-for-this-test');
+
+    // Some test which depends on the value of 'some.key'.
+
+  }
+```
+
+Your changes will persist until the `$env` object leaves scope or is
+destroyed.
