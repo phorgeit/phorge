@@ -70,7 +70,15 @@ final class PhabricatorTokenGivenSearchEngine
       $item->setHeader($handle->getFullName());
       $item->setHref($handle->getURI());
 
-      $item->addAttribute($token->renderIcon());
+      $aural = javelin_tag(
+        'span',
+        array(
+          'aural' => true,
+        ),
+        pht(
+          '"%s" token',
+          $token->getName()));
+      $item->addAttribute(array($aural, $token->renderIcon()));
 
       $item->addAttribute(
         pht(
