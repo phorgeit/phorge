@@ -493,6 +493,11 @@ final class DiffusionBrowseController extends DiffusionController {
     return $bar;
   }
 
+  /**
+   * List Owner Packages for the currently displayed file or directory.
+   *
+   * @return PHUIObjectBoxView|null
+   */
   private function buildOwnersList(DiffusionRequest $drequest) {
     $viewer = $this->getViewer();
 
@@ -913,8 +918,21 @@ final class DiffusionBrowseController extends DiffusionController {
     return null;
   }
 
+  /**
+   * List open revisions in Differential which touch the currently displayed
+   * file or directory.
+   *
+   * @return PHUIObjectBoxView|null
+   */
   private function buildOpenRevisions() {
     $viewer = $this->getViewer();
+
+    $have_differential = PhabricatorApplication::isClassInstalledForViewer(
+      PhabricatorDifferentialApplication::class,
+      $viewer);
+    if (!$have_differential) {
+      return null;
+    }
 
     $drequest = $this->getDiffusionRequest();
     $repository = $drequest->getRepository();
