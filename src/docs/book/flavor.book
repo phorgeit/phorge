@@ -3,22 +3,12 @@
   "title": "Phorge Flavor Text",
   "short": "Flavor Text",
   "preface": "A collection of short articles which pertain to software development in general, not necessarily to Phorge specifically.",
-  "root": "../../../",
+  "root": "../flavor/",
   "uri.source":
     "https://we.phorge.it/diffusion/P/browse/master/%f$%l",
   "rules": {
     "(\\.diviner$)": "DivinerArticleAtomizer"
   },
-  "exclude": [
-    "(^externals/)",
-    "(^resources/)",
-    "(^scripts/)",
-    "(^src/docs/contributor/)",
-    "(^src/docs/tech/)",
-    "(^src/docs/user/)",
-    "(^support/)",
-    "(^webroot/rsrc/externals/)"
-  ],
   "groups": {
     "javascript": {
       "name": "JavaScript"

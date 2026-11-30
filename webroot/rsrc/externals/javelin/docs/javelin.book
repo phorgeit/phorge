@@ -7,8 +7,7 @@
     "https://we.phorge.it/diffusion/P/browse/master/webroot/rsrc/externals/javelin/%f$%l",
   "root": "../",
   "rules": {
-    "(\\.diviner$)": "DivinerArticleAtomizer",
-    "(\\.js)": "DivinerJavelinAtomizer"
+    "(\\.diviner$)": "DivinerArticleAtomizer"
   },
   "exclude": [
     "(/__tests__/)"

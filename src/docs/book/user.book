@@ -3,22 +3,12 @@
   "title": "Phorge Administrator and User Documentation",
   "short": "User Docs",
   "preface": "Instructions for installing, configuring, and using Phorge.",
-  "root": "../../../",
+  "root": "../user/",
   "uri.source":
     "https://we.phorge.it/diffusion/P/browse/master/%f$%l",
   "rules": {
     "(\\.diviner$)": "DivinerArticleAtomizer"
   },
-  "exclude": [
-    "(^externals/)",
-    "(^resources/)",
-    "(^scripts/)",
-    "(^src/docs/contributor/)",
-    "(^src/docs/flavor/)",
-    "(^src/docs/tech/)",
-    "(^support/)",
-    "(^webroot/rsrc/externals/)"
-  ],
   "groups": {
     "intro": {
       "name": "Introduction"

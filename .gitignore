@@ -3,7 +3,7 @@
 
 # Diviner
 /docs/
-/.divinercache/
+.divinercache/
 /webroot/rsrc/externals/javelin/.divinercache/
 /webroot/rsrc/externals/javelin/docs/.divinercache/
 /src/.cache/

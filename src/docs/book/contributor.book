@@ -3,22 +3,12 @@
   "title": "Phorge Contributor Documentation",
   "short": "Contributor Docs",
   "preface": "Information for Phorge contributors and developers.",
-  "root": "../../../",
+  "root": "../contributor/",
   "uri.source":
     "https://we.phorge.it/diffusion/P/browse/master/%f$%l",
   "rules": {
     "(\\.diviner$)": "DivinerArticleAtomizer"
   },
-  "exclude": [
-    "(^externals/)",
-    "(^resources/)",
-    "(^scripts/)",
-    "(^src/docs/flavor/)",
-    "(^src/docs/tech/)",
-    "(^src/docs/user/)",
-    "(^support/)",
-    "(^webroot/rsrc/externals/)"
-  ],
   "groups": {
     "contrib": {
       "name": "Contributor Overview"
