@@ -73,6 +73,7 @@ final class DiffusionBlameController extends DiffusionController {
         array(
           'href'  => $skip_href,
           'sigil' => 'has-tooltip',
+          'aria-label' => $skip_text,
           'meta'  => array(
             'tip'     => $skip_text,
             'align'   => 'E',
@@ -134,6 +135,7 @@ final class DiffusionBlameController extends DiffusionController {
           'href' => $author_href,
           'sigil' => $author_sigil,
           'meta' => $author_meta,
+          'aria-label' => pht('Commit author: %s', $author_meta['tip']),
         ));
 
       if ($commit) {
