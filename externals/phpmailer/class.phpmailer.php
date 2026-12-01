@@ -864,6 +864,10 @@ class PHPMailer {
     }
 
     $this->smtp->do_debug = $this->SMTPDebug;
+    // Backport 21768617e2609384292d7b75a3c40d2d82ea47a3 for PHP 8.5:
+    if ($this->Host === null) {
+      $this->Host = 'localhost';
+    }
     $hosts = explode(';', $this->Host);
     $index = 0;
     $connection = $this->smtp->Connected();
