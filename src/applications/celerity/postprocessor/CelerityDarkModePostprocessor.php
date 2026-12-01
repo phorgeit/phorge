@@ -218,6 +218,8 @@ final class CelerityDarkModePostprocessor
       'gentle.highlight' => '#105356',
       'gentle.highlight.border' => '#0c3e40',
 
+      'highlight.bright' => '#563D68',
+
       'paste.content' => '#222222',
       'paste.border' => '#000000',
       'paste.highlight' => '#121212',
