@@ -36,16 +36,16 @@
 }
 
 .project-card-view .project-card-image {
-  position: absolute;
   height: 140px;
   width: 140px;
-  top: 6px;
-  left: 6px;
   border-radius: 3px;
 }
 
 .project-card-view .project-card-image-href {
   display: block;
+  position: absolute;
+  top: 6px;
+  left: 6px;
 }
 
 .project-card-view .project-card-item div {
