@@ -45,6 +45,7 @@
   font-weight: bold;
   white-space: nowrap;
   overflow: hidden;
+  text-overflow: ellipsis;
   border-top: 1px solid {$thinblueborder};
 }
 

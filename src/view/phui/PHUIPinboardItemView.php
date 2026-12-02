@@ -68,6 +68,7 @@ final class PHUIPinboardItemView extends AphrontView {
             'a',
             array(
               'href' => $this->uri,
+              'title' => $this->header,
             ),
             $this->header),
         ));
