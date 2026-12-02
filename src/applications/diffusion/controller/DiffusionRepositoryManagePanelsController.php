@@ -147,9 +147,12 @@ final class DiffusionRepositoryManagePanelsController
 
     $header = id(new PHUIHeaderView())
       ->setHeader($title)
+      ->setViewer($viewer)
+      ->setPolicyObject($repository)
       ->setProfileHeader(true)
       ->setHref($repository->getURI())
-      ->setImage($repository->getProfileImageURI());
+      ->setImage($repository->getProfileImageURI())
+      ->setImageEditURL('/diffusion/picture/'.$repository->getID().'/');
 
     if ($repository->isTracked()) {
       $header->setStatus('fa-check', 'bluegrey', pht('Active'));

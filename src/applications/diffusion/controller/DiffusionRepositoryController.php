@@ -290,7 +290,6 @@ final class DiffusionRepositoryController extends DiffusionController {
       ->setPolicyObject($repository)
       ->setProfileHeader(true)
       ->setImage($repository->getProfileImageURI())
-      ->setImageEditURL('/diffusion/picture/'.$repository->getID().'/')
       ->addActionItem($search)
       ->addClass('diffusion-profile-header');
 

@@ -32,7 +32,7 @@ final class DiffusionRepositoryProfilePictureController
     }
     $e_file = true;
     $errors = array();
-    $done_uri = $repository->getURI();
+    $done_uri = $repository->getPathURI('manage/');
 
     if ($request->isFormPost()) {
       $phid = $request->getStr('phid');
