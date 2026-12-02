@@ -69,7 +69,6 @@ final class PeopleMainMenuBarExtension
     $user_view = id(new PHUIObjectItemListView())
       ->setViewer($viewer)
       ->setFlush(true)
-      ->setSimple(true)
       ->addItem($person_to_show)
       ->addClass('phabricator-core-user-profile-object');
 

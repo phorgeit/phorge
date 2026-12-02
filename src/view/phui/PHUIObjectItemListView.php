@@ -7,7 +7,6 @@ final class PHUIObjectItemListView extends AphrontTagView {
   private $pager;
   private $noDataString;
   private $flush;
-  private $simple;
   private $big;
   private $drag;
   private $allowEmptyList;
@@ -42,11 +41,6 @@ final class PHUIObjectItemListView extends AphrontTagView {
 
   public function setPager($pager) {
     $this->pager = $pager;
-    return $this;
-  }
-
-  public function setSimple($simple) {
-    $this->simple = $simple;
     return $this;
   }
 
@@ -99,11 +93,6 @@ final class PHUIObjectItemListView extends AphrontTagView {
     if ($this->flush) {
       $classes[] = 'phui-oi-list-flush';
       require_celerity_resource('phui-oi-flush-ui-css');
-    }
-
-    if ($this->simple) {
-      $classes[] = 'phui-oi-list-simple';
-      require_celerity_resource('phui-oi-simple-ui-css');
     }
 
     if ($this->big) {

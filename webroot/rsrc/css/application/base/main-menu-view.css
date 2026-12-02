@@ -623,6 +623,12 @@ ul.phabricator-core-user-profile-object .phui-oi-objname {
   font-size: {$biggestfontsize};
 }
 
+ul.phabricator-core-user-profile-object .phui-oi-frame {
+  margin: 0;
+  border: none;
+  min-height: 36px;
+}
+
 ul.phabricator-core-user-profile-object li.phui-oi,
 ul.phabricator-core-user-profile-object .phui-oi-name,
 ul.phabricator-core-user-profile-object .phui-oi-content,
@@ -632,14 +638,14 @@ ul.phabricator-core-user-profile-object .phui-oi-subhead {
   background: transparent;
 }
 
-ul.phabricator-core-user-profile-object.phui-oi-list-simple .phui-oi-image {
+ul.phabricator-core-user-profile-object .phui-oi-image {
   height: 36px;
   width: 36px;
+  margin: 0;
 }
 
-ul.phabricator-core-user-profile-object.phui-oi-list-simple
-  .phui-oi-content-box {
-    margin-left: 44px;
+ul.phabricator-core-user-profile-object .phui-oi-content-box {
+  margin-left: 44px;
 }
 
 

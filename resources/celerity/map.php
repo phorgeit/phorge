@@ -9,7 +9,7 @@ return array(
   'names' => array(
     'conpherence.pkg.css' => '6b95fabb',
     'conpherence.pkg.js' => 'd153366a',
-    'core.pkg.css' => '1ab0f24b',
+    'core.pkg.css' => '92326b2c',
     'core.pkg.js' => '1f927b2d',
     'dark-console.pkg.js' => 'fc078065',
     'differential.pkg.css' => '6ecd8cff',
@@ -36,7 +36,7 @@ return array(
     'rsrc/css/aphront/typeahead.css' => 'bd5472d2',
     'rsrc/css/application/almanac/almanac.css' => '2e050f4f',
     'rsrc/css/application/auth/auth.css' => 'c2f23d74',
-    'rsrc/css/application/base/main-menu-view.css' => '2aea00f1',
+    'rsrc/css/application/base/main-menu-view.css' => 'e2540d78',
     'rsrc/css/application/base/notification-menu.css' => '90e445b9',
     'rsrc/css/application/base/phui-theme.css' => '35883b37',
     'rsrc/css/application/base/standard-page-view.css' => '99635e63',
@@ -123,7 +123,6 @@ return array(
     'rsrc/css/phui/object-item/phui-oi-drag-ui.css' => 'da15d3dc',
     'rsrc/css/phui/object-item/phui-oi-flush-ui.css' => '490e2e2e',
     'rsrc/css/phui/object-item/phui-oi-list-view.css' => '54f192e9',
-    'rsrc/css/phui/object-item/phui-oi-simple-ui.css' => '9b03a61f',
     'rsrc/css/phui/phui-action-list.css' => '1745e322',
     'rsrc/css/phui/phui-action-panel.css' => '88a4298b',
     'rsrc/css/phui/phui-badge.css' => 'aa49028c',
@@ -704,7 +703,7 @@ return array(
     'phabricator-flag-css' => '64dacab2',
     'phabricator-keyboard-shortcut' => 'beca9a7a',
     'phabricator-keyboard-shortcut-manager' => '4c65e1f0',
-    'phabricator-main-menu-view' => '2aea00f1',
+    'phabricator-main-menu-view' => 'e2540d78',
     'phabricator-notification' => 'cf6b743b',
     'phabricator-notification-css' => '2e03c1e0',
     'phabricator-notification-menu-css' => '90e445b9',
@@ -777,7 +776,6 @@ return array(
     'phui-oi-drag-ui-css' => 'da15d3dc',
     'phui-oi-flush-ui-css' => '490e2e2e',
     'phui-oi-list-view-css' => '54f192e9',
-    'phui-oi-simple-ui-css' => '9b03a61f',
     'phui-pager-css' => 'd022c7ad',
     'phui-pinboard-view-css' => '179dfc00',
     'phui-policy-section-view-css' => '139fdc64',
@@ -1046,9 +1044,6 @@ return array(
       'phabricator-notification',
       'javelin-stratcom',
       'javelin-behavior',
-    ),
-    '2aea00f1' => array(
-      'phui-theme-css',
     ),
     '2bdadf1a' => array(
       'javelin-behavior',
@@ -1666,9 +1661,6 @@ return array(
       'javelin-util',
       'javelin-reactor-node-calmer',
     ),
-    '9b03a61f' => array(
-      'phui-oi-list-view-css',
-    ),
     '9b8808a7' => array(
       'javelin-behavior',
       'javelin-dom',
@@ -2118,6 +2110,9 @@ return array(
       'phabricator-draggable-list',
       'phabricator-file-upload',
     ),
+    'e2540d78' => array(
+      'phui-theme-css',
+    ),
     'e342e2b4' => array(
       'javelin-install',
       'javelin-dom',
@@ -2327,7 +2322,6 @@ return array(
       'phui-oi-color-css',
       'phui-oi-big-ui-css',
       'phui-oi-drag-ui-css',
-      'phui-oi-simple-ui-css',
       'phui-oi-flush-ui-css',
       'global-drag-and-drop-css',
       'phui-spacing-css',
