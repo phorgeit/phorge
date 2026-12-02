@@ -55,8 +55,14 @@ final class PholioMockEmbedView extends AphrontView {
       ->setImageURI($thumbnail)
       ->setImageSize($x, $y)
       ->setDisabled($mock->isClosed())
-      ->addIconCount('fa-picture-o', count($mock->getActiveImages()))
-      ->addIconCount('fa-trophy', $mock->getTokenCount());
+      ->addIconCount(
+        'fa-picture-o',
+        count($mock->getActiveImages()),
+        pht('%s Image(s)', new PhutilNumber(count($mock->getActiveImages()))))
+      ->addIconCount(
+        'fa-trophy',
+        $mock->getTokenCount(),
+        pht('%s Token(s)', new PhutilNumber($mock->getTokenCount())));
 
     return $item;
   }

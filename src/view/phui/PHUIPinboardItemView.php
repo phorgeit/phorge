@@ -32,8 +32,13 @@ final class PHUIPinboardItemView extends AphrontView {
     return $this;
   }
 
-  public function addIconCount($icon, $count) {
-    $this->iconBlock[] = array($icon, $count);
+  /**
+   * @param string $icon Icon name (like 'fa-*')
+   * @param int $count Number
+   * @param string $icon_name Icon description
+   */
+  public function addIconCount($icon, $count, $icon_name) {
+    $this->iconBlock[] = array($icon, $count, $icon_name);
     return $this;
   }
 
@@ -99,13 +104,23 @@ final class PHUIPinboardItemView extends AphrontView {
           ->setIcon($block[0].' lightgreytext')
           ->addClass('phui-pinboard-icon');
 
-        $count = phutil_tag('span', array(), $block[1]);
+        $count = phutil_tag(
+          'span',
+          array(),
+          $block[1]);
+        $icon_list[] = javelin_tag(
+          'span',
+          array(
+            'aural' => 'true',
+          ),
+          $block[2]);
         $icon_list[] = phutil_tag(
           'span',
           array(
             'class' => 'phui-pinboard-item-count',
+            'aria-hidden' => 'true',
           ),
-          array($icon, $count));
+          array($count, $icon));
       }
       $icons = phutil_tag(
         'div',
