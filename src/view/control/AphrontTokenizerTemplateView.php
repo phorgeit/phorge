@@ -84,14 +84,16 @@ final class AphrontTokenizerTemplateView extends AphrontView {
     $content[] = $input;
     $content[] = phutil_tag('div', array('style' => 'clear: both;'), '');
 
-    $container = javelin_tag(
-      'div',
-      array(
-        'id' => $id,
-        'class' => 'jx-tokenizer-container',
-        'sigil' => 'tokenizer-container',
-      ),
-      $content);
+    $container_attributes = array(
+      'class' => 'jx-tokenizer-container',
+      'sigil' => 'tokenizer-container',
+    );
+
+    if ($id !== null) {
+      $container_attributes['id'] = $id;
+    }
+
+    $container = javelin_tag('div', $container_attributes, $content);
 
     $browse = id(new PHUIButtonView())
       ->setTag('a')
