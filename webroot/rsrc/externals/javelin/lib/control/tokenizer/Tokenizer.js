@@ -143,7 +143,9 @@ JX.install('Tokenizer', {
           }));
 
       var root = JX.$N('div');
-      root.id = this._orig.id;
+      if (this._orig.id !== '') {
+        root.id = this._orig.id;
+      }
       JX.DOM.alterClass(root, 'jx-tokenizer', true);
       root.style.cursor = 'text';
       this._root = root;
