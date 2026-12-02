@@ -1014,7 +1014,8 @@ final class DifferentialRevisionViewController
     $indexed_langs = array_fill_keys($langs, true);
     foreach ($unfolded_changesets as $key => $changeset) {
       $lang = $engine->getLanguageFromFilename($changeset->getFilename());
-      if (empty($indexed_langs) || isset($indexed_langs[$lang])) {
+      if (empty($indexed_langs) ||
+          ($lang !== null && isset($indexed_langs[$lang]))) {
         $symbol_indexes[$key] = array(
           'lang'         => $lang,
           'repositories' => $repository_phids,

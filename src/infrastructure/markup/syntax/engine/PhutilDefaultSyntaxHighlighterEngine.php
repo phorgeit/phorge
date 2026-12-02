@@ -10,6 +10,10 @@ final class PhutilDefaultSyntaxHighlighterEngine
     return $this;
   }
 
+  /**
+   * @return string|null A string like 'json', 'js', 'rust', etc., or null when
+   * no language was matched.
+   */
   public function getLanguageFromFilename($filename) {
     static $default_map = array(
       // All files which have file extensions that we haven't already matched
