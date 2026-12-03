@@ -26,8 +26,6 @@ final class PhorgeNotificationsMainMenuBarExtension
     require_celerity_resource('phabricator-notification-css');
     require_celerity_resource('phabricator-notification-menu-css');
 
-    $container_classes = array('alert-notifications');
-
     $dropdown_query = id(new AphlictDropdownDataQuery())
       ->setViewer($viewer);
     $dropdown_data = $dropdown_query->execute();
@@ -40,6 +38,8 @@ final class PhorgeNotificationsMainMenuBarExtension
       $message_id = celerity_generate_unique_node_id();
       $message_count_id = celerity_generate_unique_node_id();
       $message_dropdown_id = celerity_generate_unique_node_id();
+
+      $message_classes = array('alert-notifications');
 
       $message_count_number = $conpherence_data['rawCount'];
 
@@ -62,14 +62,14 @@ final class PhorgeNotificationsMainMenuBarExtension
         '');
 
       if ($message_count_number) {
-        $container_classes[] = 'message-unread';
+        $message_classes[] = 'message-unread';
       }
 
       $message_tag = phutil_tag(
         'a',
         array(
           'href'  => '/conpherence/',
-          'class' => implode(' ', $container_classes),
+          'class' => implode(' ', $message_classes),
           'id'    => $message_id,
           'aria-label' => pht(
             '%s unread chat messages.',
@@ -113,6 +113,8 @@ final class PhorgeNotificationsMainMenuBarExtension
       $dropdown_id = celerity_generate_unique_node_id();
       $bubble_id = celerity_generate_unique_node_id();
 
+      $alert_classes = array('alert-notifications');
+
       $count_number = $notification_data['rawCount'];
 
       $count_tag = phutil_tag(
@@ -134,14 +136,14 @@ final class PhorgeNotificationsMainMenuBarExtension
         '');
 
       if ($count_number) {
-        $container_classes[] = 'alert-unread';
+        $alert_classes[] = 'alert-unread';
       }
 
       $bubble_tag = phutil_tag(
         'a',
         array(
           'href'  => '/notification/',
-          'class' => implode(' ', $container_classes),
+          'class' => implode(' ', $alert_classes),
           'id'    => $bubble_id,
           'aria-label' => pht(
             '%s unread notifications.',
@@ -183,6 +185,8 @@ final class PhorgeNotificationsMainMenuBarExtension
         $setup_count_id = celerity_generate_unique_node_id();
         $setup_dropdown_id = celerity_generate_unique_node_id();
 
+        $setup_classes = array('alert-notifications');
+
         $setup_count_number = count($open);
 
         $setup_count_tag = phutil_tag(
@@ -204,14 +208,14 @@ final class PhorgeNotificationsMainMenuBarExtension
           '');
 
         if ($setup_count_number) {
-          $container_classes[] = 'setup-unread';
+          $setup_classes[] = 'setup-unread';
         }
 
         $setup_tag = phutil_tag(
           'a',
           array(
             'href'  => '/config/issue/',
-            'class' => implode(' ', $container_classes),
+            'class' => implode(' ', $setup_classes),
             'id'    => $setup_id,
             'aria-label' => pht(
               '%s unresolved setup issues.',
