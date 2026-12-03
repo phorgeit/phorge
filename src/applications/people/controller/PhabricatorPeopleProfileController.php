@@ -22,10 +22,11 @@ abstract class PhabricatorPeopleProfileController
     $crumbs = parent::buildApplicationCrumbs();
 
     $user = $this->getUser();
-    $crumbs->addTextCrumb(
-      $user->getUsername(),
-      urisprintf('/p/%s/', $user->getUsername()));
-
+    if ($user !== null) {
+      $crumbs->addTextCrumb(
+        $user->getUsername(),
+        urisprintf('/p/%s/', $user->getUsername()));
+    }
     return $crumbs;
   }
 
