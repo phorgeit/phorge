@@ -58,7 +58,8 @@
 }
 
 .ponder-answer-view .phui-header-col1 {
-  width: 40px;
+  width: 30px;
+  padding-right: 10px;
 }
 
 .ponder-answer-view .ponder-answer-content {
