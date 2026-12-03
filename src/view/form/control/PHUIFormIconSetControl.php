@@ -53,7 +53,7 @@ final class PHUIFormIconSetControl
     }
 
     $display_cell = phutil_tag(
-      'td',
+      'span',
       array(
         'class' => 'phui-form-iconset-display-cell',
         'id' => $display_id,
@@ -61,19 +61,14 @@ final class PHUIFormIconSetControl
       $display);
 
     $button_cell = phutil_tag(
-      'td',
+      'span',
       array(
         'class' => 'phui-form-iconset-button-cell',
       ),
       $button);
 
-    $row = phutil_tag(
-      'tr',
-      array(),
-      array($display_cell, $button_cell));
-
     $layout = javelin_tag(
-      'table',
+      'div',
       array(
         'class' => 'phui-form-iconset-table',
         'sigil' => 'phui-form-iconset',
@@ -83,7 +78,7 @@ final class PHUIFormIconSetControl
           'displayID' => $display_id,
         ),
       ),
-      $row);
+      array($display_cell, $button_cell));
 
     $hidden_input = phutil_tag(
       'input',

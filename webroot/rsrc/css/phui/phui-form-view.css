@@ -484,11 +484,6 @@ properly, and submit values. */
   width: 180px;
 }
 
-.phui-form-iconset-table td {
-  vertical-align: middle;
-  padding: 4px 0;
-}
-
 .phui-form-iconset-table .phui-form-iconset-button-cell {
   padding: 4px 8px;
 }
