@@ -207,8 +207,12 @@ final class DifferentialRevisionListView extends AphrontView {
       return $list;
 
     } else {
-      $header = id(new PHUIHeaderView())
-        ->setHeader($this->header);
+      if ($this->header) {
+        $header = id(new PHUIHeaderView())
+          ->setHeader($this->header);
+      } else {
+        $header = null;
+      }
 
       return id(new PHUIObjectBoxView())
         ->setHeader($header)
