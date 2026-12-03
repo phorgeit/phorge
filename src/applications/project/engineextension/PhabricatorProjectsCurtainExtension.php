@@ -75,7 +75,9 @@ final class PhabricatorProjectsCurtainExtension
         ->setAnnotations($annotations)
         ->setShowHovercards(true);
     } else {
-      $list = phutil_tag('em', array(), pht('None'));
+      $list = id(new PHUICurtainObjectRefListView())
+        ->setViewer($viewer)
+        ->setEmptyMessage(pht('None'));
     }
 
     return $this->newPanel()
