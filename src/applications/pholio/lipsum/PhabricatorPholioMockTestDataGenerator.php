@@ -44,6 +44,8 @@ final class PhabricatorPholioMockTestDataGenerator
       $image = PholioImage::initializeNewImage()
         ->setAuthorPHID($author_phid)
         ->setFilePHID($file->getPHID())
+        ->setName($file->getName())
+        ->setDescription($this->generateDescription())
         ->setSequence($sequence++)
         ->attachMock($mock);
 
