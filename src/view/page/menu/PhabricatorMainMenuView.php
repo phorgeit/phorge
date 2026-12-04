@@ -102,10 +102,11 @@ final class PhabricatorMainMenuView extends AphrontView {
     $classes[] = 'phabricator-main-menu-background';
 
     return phutil_tag(
-      'div',
+      'header',
       array(
         'class' => implode(' ', $classes),
         'id'    => $header_id,
+        'role'  => 'banner',
       ),
       array(
         $app_button,
