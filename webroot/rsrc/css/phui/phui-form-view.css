@@ -334,6 +334,10 @@ body .phui-form-view .remarkup-assist-textarea.aphront-textarea-drag-and-drop {
   padding: 1px;
   font-size: {$smallerfontsize};
   text-align: center;
+  background-color: {$page.content};
+  border: 1px solid {$lightgreyborder};
+  box-shadow: {$dropshadow};
+  border-radius: 3px;
 }
 
 .fancy-datepicker-core .month-table,
@@ -422,13 +426,6 @@ body .phui-form-view .remarkup-assist-textarea.aphront-textarea-drag-and-drop {
 
 .picker-open .calendar-button .phui-icon-view {
   color: {$sky};
-}
-
-.fancy-datepicker-core {
-  background-color: {$page.content};
-  border: 1px solid {$lightgreyborder};
-  box-shadow: {$dropshadow};
-  border-radius: 3px;
 }
 
 /* When the activation checkbox for the control is toggled off, visually

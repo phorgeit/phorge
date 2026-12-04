@@ -80,7 +80,6 @@ a.jx-tokenizer-token {
   max-height: 23px;
   white-space: nowrap;
   overflow: visible;
-  text-overflow: clip;
   box-sizing: border-box;
   text-overflow: ellipsis;
   max-width: 98%;
