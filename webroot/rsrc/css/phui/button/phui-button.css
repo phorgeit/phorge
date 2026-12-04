@@ -36,11 +36,7 @@ input[type="submit"] {
 }
 
 button .phui-icon-view,
-a.button .phui-icon-view,
-button.button-green .phui-icon-view,
-a.button.button-green .phui-icon-view,
-button.button-red .phui-icon-view,
-a.button.button-red .phui-icon-view {
+a.button .phui-icon-view {
   color: white;
 }
 
