@@ -108,7 +108,6 @@ a.phuix-dropdown-open {
 a.button:hover,
 button:hover {
   text-decoration: none;
-  background-color: #2980b9;
   background-image: {$blue.button.hover};
   border-color: #115988;
   transition: 0.1s;
@@ -124,7 +123,6 @@ button.button-grey:hover {
 a.button.button-green:hover,
 button.button-green:hover {
   border-color: #127336;
-  background-color: #0DAD48;
   background-image: {$green.button.hover};
   transition: 0.1s;
 }
@@ -132,7 +130,6 @@ button.button-green:hover {
 a.button.button-red:hover,
 button.button-red:hover {
   border-color: #79150b;
-  background-color: #0DAD48;
   background-image: {$red.button.hover};
   transition: 0.1s;
 }
