@@ -398,7 +398,7 @@ body .phui-form-view .remarkup-assist-textarea.aphront-textarea-drag-and-drop {
 
 .fancy-datepicker-core .day-table td.day-name {
   background: transparent;
-  border: 1px transparent;
+  border: 1px solid transparent;
   vertical-align: bottom;
   color: {$lightgreytext};
 }
