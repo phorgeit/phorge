@@ -345,28 +345,32 @@ final class PhorgeNotificationsMainMenuBarExtension
   }
 
   private static function getFavicons() {
-    $refs = array();
+    static $refs = array();
 
-    $refs['favicon'] = id(new PhabricatorFaviconRef())
-      ->setWidth(64)
-      ->setHeight(64);
+    if (!$refs) {
+      $refs['favicon'] = id(new PhabricatorFaviconRef())
+        ->setWidth(64)
+        ->setHeight(64);
 
-    $refs['message_favicon'] = id(new PhabricatorFaviconRef())
-      ->setWidth(64)
-      ->setHeight(64)
-      ->setEmblems(
-        array(
-          'dot-pink',
-          null,
-          null,
-          null,
-        ));
+      $refs['message_favicon'] = id(new PhabricatorFaviconRef())
+        ->setWidth(64)
+        ->setHeight(64)
+        ->setEmblems(
+          array(
+            'dot-pink',
+            null,
+            null,
+            null,
+          ));
 
-    id(new PhabricatorFaviconRefQuery())
-      ->withRefs($refs)
-      ->execute();
+      id(new PhabricatorFaviconRefQuery())
+        ->withRefs($refs)
+        ->execute();
 
-    return mpull($refs, 'getURI');
+      $refs = mpull($refs, 'getURI');
+    }
+
+    return $refs;
   }
 
 }
