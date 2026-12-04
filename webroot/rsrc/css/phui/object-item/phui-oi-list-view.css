@@ -2,10 +2,6 @@
  * @provides phui-oi-list-view-css
  */
 
-.phui-oi {
-  border-left-width: 0;
-}
-
 ul.phui-oi-list-view {
   padding: 8px;
   list-style: none;
@@ -35,6 +31,7 @@ ul.phui-oi-list-view {
 .phui-oi {
   border-style: solid;
   border-color: {$lightgreyborder};
+  border-left-width: 0;
   margin: 5px 0;
   overflow: hidden;
   background: {$page.content};
@@ -174,6 +171,10 @@ ul.phui-oi-list-view {
 .device-phone .phui-oi-col0 {
   align-items: start;
   padding-top: 8px;
+  padding-left: 4px;
+  width: 20px;
+  display: table-cell;
+  vertical-align: top;
 }
 
 .phui-oi-col1 {
@@ -197,10 +198,6 @@ ul.phui-oi-list-view {
   white-space: nowrap;
 }
 
-.phui-oi-col2.phui-oi-side-column {
-  width: 200px;
-}
-
 .device-phone .phui-oi-col1,
 .device-phone .phui-oi-col2 {
   display: block;
@@ -221,17 +218,6 @@ ul.phui-oi-list-view {
   display: table-row;
 }
 
-.device-phone .phui-oi-col0 {
-  width: 20px;
-  display: table-cell;
-  vertical-align: middle;
-  padding-left: 4px;
-}
-
-.device-phone .phui-oi-col0 {
-  vertical-align: top;
-  padding-top: 8px;
-}
 /* - Item Actions --------------------------------------------------------------
 
   Action buttons, like "Edit" and "Delete".
@@ -705,6 +691,7 @@ ul.phui-oi-list-view .phui-oi-selected
   text-align: right;
   align-self: center;
   padding-right: 4px;
+  width: 200px;
 }
 
 .device-phone .phui-oi-col2.phui-oi-side-column {
