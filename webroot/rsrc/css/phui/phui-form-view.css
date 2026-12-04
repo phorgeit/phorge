@@ -216,6 +216,7 @@ ul.aphront-form-control-radio-layout li span {
 ul.aphront-form-control-radio-layout li span label {
   font-weight: bold;
   color: {$darkgreytext};
+  vertical-align: middle;
 }
 
 div.checkbox-entry {
@@ -228,8 +229,7 @@ label.checkbox-label {
   color: {$darkgreytext};
 }
 
-.aphront-form-control-radio-layout span input,
-input .checkbox-box {
+.aphront-form-control-radio-layout span input {
   vertical-align: top;
   margin-top: 4px;
   width: auto;

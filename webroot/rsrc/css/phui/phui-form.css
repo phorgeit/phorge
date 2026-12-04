@@ -81,6 +81,8 @@ input[type="radio"],
 input[type="checkbox"] {
   margin: 4px 0 0;
   line-height: normal;
+  vertical-align: top;
+  width: auto;
 }
 
 select {

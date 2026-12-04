@@ -78,7 +78,6 @@ final class AphrontFormCheckboxControl extends AphrontFormControl {
           'value' => $box['value'],
           'checked' => $checked ? 'checked' : null,
           'disabled' => $this->getDisabled() ? 'disabled' : null,
-          'class' => 'checkbox-box',
         ));
       $label = phutil_tag(
         'label',
