@@ -6,13 +6,13 @@ final class PhabricatorSettingsIssueController
   public function handleRequest(AphrontRequest $request) {
     $viewer = $request->getViewer();
 
-    $setup_uri = id(new PhabricatorEmailAddressesSettingsPanel())
-      ->setViewer($viewer)
-      ->setUser($viewer)
-      ->getPanelURI();
-
     $issues = array();
     if (!$viewer->getIsEmailVerified()) {
+      $email_uri = id(new PhabricatorEmailAddressesSettingsPanel())
+        ->setViewer($viewer)
+        ->setUser($viewer)
+        ->getPanelURI();
+
       // We could specifically detect that the user has missed email because
       // their address is unverified here and point them at Mail so they can
       // look at messages they missed.
@@ -26,7 +26,7 @@ final class PhabricatorSettingsIssueController
         'summary' => pht(
           'Your primary email address is unverified. You will not be able '.
           'to receive email until you verify it.'),
-        'uri' => $setup_uri,
+        'uri' => $email_uri,
       );
     }
 
@@ -76,12 +76,7 @@ final class PhabricatorSettingsIssueController
       array(
         'class' => 'phabricator-notification-header',
       ),
-      phutil_tag(
-        'a',
-        array(
-          'href' => $setup_uri,
-        ),
-        pht('Account Setup Issues')));
+      pht('Account Setup Issues'));
 
     $content = array(
       $header,

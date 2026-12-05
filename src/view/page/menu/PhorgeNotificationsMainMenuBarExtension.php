@@ -259,10 +259,7 @@ final class PhorgeNotificationsMainMenuBarExtension
         $count_id = celerity_generate_unique_node_id();
         $dropdown_id = celerity_generate_unique_node_id();
 
-        $settings_uri = id(new PhabricatorEmailAddressesSettingsPanel())
-          ->setViewer($viewer)
-          ->setUser($viewer)
-          ->getPanelURI();
+        $settings_uri = '/settings/';
 
         $user_icon = javelin_tag(
           'span',
