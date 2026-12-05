@@ -8,7 +8,7 @@ $args = new PhutilArgumentParser($argv);
 $args->setTagline(pht('manage drydock software resources'));
 $args->setSynopsis(pht(<<<EOSYNOPSIS
 **drydock** __commmand__ [__options__]
-    Manage Drydock stuff. NEW AND EXPERIMENTAL.
+    Manage Drydock stuff. EXPERIMENTAL.
 
 EOSYNOPSIS
 ));

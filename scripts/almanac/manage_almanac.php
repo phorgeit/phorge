@@ -8,7 +8,7 @@ $args = new PhutilArgumentParser($argv);
 $args->setTagline(pht('manage host directory'));
 $args->setSynopsis(pht(<<<EOSYNOPSIS
 **almanac** __commmand__ [__options__]
-    Manage Almanac stuff. NEW AND EXPERIMENTAL.
+    Manage Almanac stuff. EXPERIMENTAL.
 
 EOSYNOPSIS
 ));
