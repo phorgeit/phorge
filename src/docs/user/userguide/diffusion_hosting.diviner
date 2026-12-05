@@ -265,7 +265,8 @@ restricted copy of `sshd` on the machine, on a different port from the standard
 other Phorge SSH services.
 
 NOTE: The Phorge `sshd` service **MUST** be 6.2 or newer, because
-Phorge relies on the `AuthorizedKeysCommand` option.
+Phorge relies on the `AuthorizedKeysCommand` option. OpenSSH version 6.2 was
+released in March 2013.
 
 Before continuing, you must choose a strategy for which port each copy of
 `sshd` will run on. The next section lays out various approaches.
