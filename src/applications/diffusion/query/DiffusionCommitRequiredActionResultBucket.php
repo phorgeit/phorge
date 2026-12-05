@@ -70,7 +70,8 @@ final class DiffusionCommitRequiredActionResultBucket
     $objects = $this->objects;
 
     foreach ($objects as $key => $object) {
-      if (empty($phids[$object->getAuthorPHID()])) {
+      if (!$object->getAuthorPHID() ||
+          empty($phids[$object->getAuthorPHID()])) {
         continue;
       }
 
@@ -95,7 +96,7 @@ final class DiffusionCommitRequiredActionResultBucket
     $has_concern = array_fuse($has_concern);
 
     foreach ($objects as $key => $object) {
-      if (isset($phids[$object->getAuthorPHID()])) {
+      if ($object->getAuthorPHID() && isset($phids[$object->getAuthorPHID()])) {
         continue;
       }
 
@@ -125,7 +126,7 @@ final class DiffusionCommitRequiredActionResultBucket
     $should_audit = array_fuse($should_audit);
 
     foreach ($objects as $key => $object) {
-      if (isset($phids[$object->getAuthorPHID()])) {
+      if ($object->getAuthorPHID() && isset($phids[$object->getAuthorPHID()])) {
         continue;
       }
 
