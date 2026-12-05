@@ -45,19 +45,9 @@ final class PhabricatorFavoritesMainMenuBarExtension
   }
 
   private function newDropdown(PhabricatorUser $viewer) {
-    $applications = id(new PhabricatorApplicationQuery())
-      ->setViewer($viewer)
-      ->withClasses(array(PhabricatorFavoritesApplication::class))
-      ->withInstalled(true)
-      ->execute();
-    $favorites = head($applications);
-    if (!$favorites) {
-      return null;
-    }
-
     $menu_engine = id(new PhabricatorFavoritesProfileMenuEngine())
       ->setViewer($viewer)
-      ->setProfileObject($favorites)
+      ->setProfileObject(new PhabricatorFavoritesApplication())
       ->setCustomPHID($viewer->getPHID());
 
     $controller = $this->getController();
