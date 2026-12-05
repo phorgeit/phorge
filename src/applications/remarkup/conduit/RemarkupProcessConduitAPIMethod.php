@@ -42,13 +42,8 @@ final class RemarkupProcessConduitAPIMethod extends ConduitAPIMethod {
     }
 
     $context = $request->getValue('context');
-    $engine_class = idx($this->getEngineContexts(), $context);
-    if (!$engine_class) {
-      throw new ConduitException('ERR-INVALID-ENGINE');
-    }
-
-    $engine = PhabricatorMarkupEngine::$engine_class();
-    $engine->setConfig('viewer', $request->getUser());
+    $engine = $this->getMarkupEngine($context);
+    $engine->setConfig('viewer', $request->getViewer());
 
     $results = array();
     foreach ($contents as $content) {
@@ -65,6 +60,20 @@ final class RemarkupProcessConduitAPIMethod extends ConduitAPIMethod {
     return $results;
   }
 
+  private function getMarkupEngine($context) {
+    $engine_factory = idx($this->getEngineContexts(), $context);
+
+    if ($engine_factory == 'ruleset') {
+      return PhabricatorMarkupEngine::getEngine($context);
+    }
+
+    if ($engine_factory) {
+      return PhabricatorMarkupEngine::$engine_factory();
+    }
+
+    throw new ConduitException('ERR-INVALID-ENGINE');
+  }
+
   private function getEngineContexts() {
     return array(
       'phriction' => 'newPhrictionMarkupEngine',
@@ -73,6 +82,9 @@ final class RemarkupProcessConduitAPIMethod extends ConduitAPIMethod {
       'phame' => 'newPhameMarkupEngine',
       'feed' => 'newFeedMarkupEngine',
       'diffusion' => 'newDiffusionMarkupEngine',
+      'default' => 'ruleset',
+      'diviner' => 'ruleset',
+      'diffusion-readme' => 'ruleset',
     );
   }
 
