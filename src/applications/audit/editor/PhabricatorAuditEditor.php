@@ -54,41 +54,6 @@ final class PhabricatorAuditEditor
     return parent::expandTransactions($object, $xactions);
   }
 
-  protected function applyCustomInternalTransaction(
-    PhabricatorLiskDAO $object,
-    PhabricatorApplicationTransaction $xaction) {
-
-    switch ($xaction->getTransactionType()) {
-      case PhorgeAuditCommitInlineCommentTransaction::TRANSACTIONTYPE:
-        $comment = $xaction->getComment();
-
-        $comment->setAttribute('editing', false);
-
-        PhabricatorVersionedDraft::purgeDrafts(
-          $comment->getPHID(),
-          $this->getActingAsPHID());
-        return;
-    }
-
-    return parent::applyCustomInternalTransaction($object, $xaction);
-  }
-
-  protected function applyCustomExternalTransaction(
-    PhabricatorLiskDAO $object,
-    PhabricatorApplicationTransaction $xaction) {
-
-    switch ($xaction->getTransactionType()) {
-      case PhorgeAuditCommitInlineCommentTransaction::TRANSACTIONTYPE:
-        $reply = $xaction->getComment()->getReplyToComment();
-        if ($reply && !$reply->getHasReplies()) {
-          $reply->setHasReplies(1)->save();
-        }
-        return;
-    }
-
-    return parent::applyCustomExternalTransaction($object, $xaction);
-  }
-
   protected function applyBuiltinExternalTransaction(
     PhabricatorLiskDAO $object,
     PhabricatorApplicationTransaction $xaction) {

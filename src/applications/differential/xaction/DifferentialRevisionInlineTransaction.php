@@ -76,7 +76,7 @@ final class DifferentialRevisionInlineTransaction
   }
 
   public function applyExternalEffects($object, $value) {
-    parent::updateCommentReplyTo();
+    $this->updateCommentReplyTo();
   }
 
 

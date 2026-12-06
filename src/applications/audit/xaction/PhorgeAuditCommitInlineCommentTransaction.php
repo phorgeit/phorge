@@ -9,6 +9,14 @@ final class PhorgeAuditCommitInlineCommentTransaction
     return null;
   }
 
+  public function applyInternalEffects($object, $value) {
+    $this->purgeCommentDrafts();
+  }
+
+  public function applyExternalEffects($object, $value) {
+    $this->updateCommentReplyTo();
+  }
+
   public function getTitle() {
     return pht(
       '%s added inline comments.',
