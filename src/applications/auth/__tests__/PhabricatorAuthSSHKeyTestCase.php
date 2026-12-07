@@ -10,7 +10,8 @@ final class PhabricatorAuthSSHKeyTestCase extends PhabricatorTestCase {
 
   public function testRevokeSSHKey() {
     $user = $this->generateNewTestUser();
-    $raw_key = 'ssh-rsa hunter2';
+    $raw_key = 'ssh-ed25519 '.
+      'AAAAC3NzaC1lZDI1NTE5AAAAINu1Pyh5uXfZ2nUALtzlJ85wQo2BFiCIl/GMotOMLRpC';
 
     $ssh_key = PhabricatorAuthSSHKey::initializeNewSSHKey($user, $user);
 

@@ -24,7 +24,7 @@ final class PhabricatorAuthSSHPublicKey extends Phobject {
 
   public static function newFromRawKey($entire_key) {
     $entire_key = trim($entire_key);
-    if (!strlen($entire_key)) {
+    if (!phutil_nonempty_string($entire_key)) {
       throw new Exception(pht('No public key was provided.'));
     }
 
@@ -77,6 +77,8 @@ final class PhabricatorAuthSSHPublicKey extends Phobject {
           $type_list));
     }
 
+    self::validateStrength($entire_key, $type);
+
     $public_key = new self();
     $public_key->type = $type;
     $public_key->body = $body;
@@ -106,7 +108,7 @@ final class PhabricatorAuthSSHPublicKey extends Phobject {
 
   public function getEntireKey() {
     $key = $this->type.' '.$this->body;
-    if (strlen($this->comment)) {
+    if (phutil_nonempty_string($this->comment)) {
       $key = $key.' '.$this->comment;
     }
     return $key;
@@ -129,7 +131,6 @@ final class PhabricatorAuthSSHPublicKey extends Phobject {
         'ssh-keygen -e -m PKCS8 -f %s',
         $tmp);
     } catch (CommandException $ex) {
-      unset($tmp);
       throw new Exception(
         pht(
           'Failed to convert public key into PKCS8 format. If you are '.
@@ -139,8 +140,9 @@ final class PhabricatorAuthSSHPublicKey extends Phobject {
           $ex->getMessage()),
         0,
         $ex);
+    } finally {
+      unset($tmp);
     }
-    unset($tmp);
 
     $cache->setKey($cache_key, $pkcs8_key);
 
@@ -157,6 +159,78 @@ final class PhabricatorAuthSSHPublicKey extends Phobject {
 
   private function getPKCS8CacheKey($entire_key) {
     return 'pkcs8:'.PhabricatorHash::digestForIndex($entire_key);
+  }
+
+  /**
+   * Validate potential key type and bit strength requirements.
+   *
+   * @param string $entire_key Full key
+   * @param string $type Key type
+   * @throws Exception
+   */
+  private static function validateStrength($entire_key, $type) {
+    $tmp = new TempFile();
+    Filesystem::writeFile($tmp, $entire_key);
+    try {
+      list($fingerprint) = execx(
+        'ssh-keygen -l -f %s',
+        $tmp);
+    } catch (CommandException $ex) {
+      throw new Exception(
+        pht('Key is not properly formatted.'));
+    } finally {
+      unset($tmp);
+    }
+
+    $required_bits = self::getRequiredBitStrength($type);
+
+    if ($required_bits === null) {
+      return;
+    }
+
+    if ($required_bits === PHP_INT_MAX) {
+      throw new Exception(
+        pht(
+          'Key uses the disallowed insecure algorithm "%s".',
+          $type));
+    }
+
+
+    list($bit_strength) = explode(' ', $fingerprint);
+    $bit_strength = (int)$bit_strength;
+
+    if ($bit_strength < $required_bits) {
+      throw new Exception(
+        pht(
+          'Key has %d bits. Keys with the type "%s" are '.
+          'required to have at least %d bits.',
+          $bit_strength,
+          $type,
+          $required_bits));
+    }
+  }
+
+  /**
+   * Get the minimum required key size strength in bits for a given key type.
+   * Returns null when the key type is not listed.
+   *
+   * @param string Key type / algorithm
+   * @return int|null
+   */
+  private static function getRequiredBitStrength(string $type) {
+    switch ($type) {
+      case 'ssh-rsa':
+        return 3072;
+      case 'ssh-ed25519':
+        // Fixed length anyway, so kind of moot.
+        return 256;
+      // OpenSSH disabled DSA by default in version 7.0 (2015).
+      case 'ssh-dsa':
+      case 'ssh-dss':
+        return PHP_INT_MAX;
+      default:
+        return null;
+    }
   }
 
 }
