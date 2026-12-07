@@ -4,6 +4,7 @@ abstract class PhutilRemarkupBlockRule extends Phobject
   implements PhorgeRemarkupDocumentationProducer {
 
   private $engine;
+  /** @var array<PhutilRemarkupRule>  */
   private $rules = array();
 
   /**

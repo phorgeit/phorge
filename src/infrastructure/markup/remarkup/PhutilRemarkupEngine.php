@@ -8,6 +8,7 @@ final class PhutilRemarkupEngine extends PhutilMarkupEngine {
 
   const MAX_CHILD_DEPTH = 32;
 
+  /** @var array<PhutilRemarkupBlockRule> */
   private $blockRules = array();
   private $config = array();
   private $mode;

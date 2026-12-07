@@ -9,7 +9,7 @@ final class PhrictionRemarkupRule extends PhutilRemarkupRule {
   }
 
   public function apply($text) {
-    return preg_replace_callback(
+    return phutil_preg_replace_callback(
       '@\B\\[\\[([^|\\]]+)(?:\\|([^\\]]+))?\\]\\]\B@U',
       array($this, 'markupDocumentLink'),
       $text);
