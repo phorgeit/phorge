@@ -6,6 +6,9 @@ final class PhabricatorConduitTokenHandshakeController
   public function handleRequest(AphrontRequest $request) {
     $viewer = $request->getViewer();
 
+    $token_name = $request->getStr('name', '');
+    $token_name = trim($token_name);
+
     id(new PhabricatorAuthSessionEngine())->requireHighSecuritySession(
       $viewer,
       $request,
@@ -15,6 +18,9 @@ final class PhabricatorConduitTokenHandshakeController
       $token = PhabricatorConduitToken::initializeNewToken(
         $viewer->getPHID(),
         PhabricatorConduitToken::TYPE_COMMANDLINE);
+      if ($token_name !== '') {
+        $token->setTokenName($token_name);
+      }
       $token->save();
     unset($unguarded);
 
@@ -31,13 +37,18 @@ final class PhabricatorConduitTokenHandshakeController
           ->setSigil('select-on-click')
           ->setHasCopyButton(true)
           ->setValue($token->getToken()))
+      ->appendChild(
+        id(new AphrontFormTextControl())
+          ->setLabel(pht('Token Name'))
+          ->setReadOnly(true)
+          ->setValue($token->getTokenName()))
       ->appendRemarkupInstructions(
         pht(
           'This will authorize the requesting script to act on your behalf '.
           'permanently, like giving the script your account password.'))
       ->appendRemarkupInstructions(
         pht(
-          'If you change your mind, you can revoke this token later in '.
+          'You can rename or later revoke this token in '.
           '{nav icon=wrench,name=Settings > Conduit API Tokens}.'));
 
     return $this->newDialog()
