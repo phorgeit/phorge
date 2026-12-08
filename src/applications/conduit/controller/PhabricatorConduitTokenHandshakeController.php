@@ -18,6 +18,7 @@ final class PhabricatorConduitTokenHandshakeController
       $token->save();
     unset($unguarded);
 
+    Javelin::initBehavior('select-on-click');
     $form = id(new AphrontFormView())
       ->setUser($viewer)
       ->appendRemarkupInstructions(
@@ -26,6 +27,9 @@ final class PhabricatorConduitTokenHandshakeController
       ->appendChild(
         id(new AphrontFormTextControl())
           ->setLabel(pht('API Token'))
+          ->setReadOnly(true)
+          ->setSigil('select-on-click')
+          ->setHasCopyButton(true)
           ->setValue($token->getToken()))
       ->appendRemarkupInstructions(
         pht(
