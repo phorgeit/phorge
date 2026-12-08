@@ -40,6 +40,7 @@ final class PHUIFormIconSetControl
       'a',
       array(
         'href' => '#',
+        'id' => $this->getID(),
         'class' => implode(' ', $classes),
         'sigil' => 'phui-form-iconset-button',
       ),
