@@ -212,10 +212,12 @@ final class AphrontSideNavFilterView extends AphrontView {
       $nav_classes[] = 'has-local-nav';
 
       $local_menu = phutil_tag(
-        'div',
+        'nav',
         array(
           'class' => 'phabricator-nav-local phabricator-side-menu',
           'id' => $local_id,
+          'role' => 'navigation',
+          'aria-label' => pht('Sidebar'),
         ),
         $this->menu->setID($this->getMenuID()));
     }

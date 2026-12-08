@@ -345,7 +345,7 @@ span.visual-only.phui-icon-view.phui-font-fa.fa-users {
     margin-left: 300px;
   }
 
-  div.phui-document-toc-container > a.phui-document-toc {
+  nav.phui-document-toc-container > a.phui-document-toc {
     display: none;
   }
 
@@ -379,7 +379,7 @@ span.visual-only.phui-icon-view.phui-font-fa.fa-users {
     position: relative;
   }
 
-  div.phui-document-toc-container {
+  nav.phui-document-toc-container {
     position: sticky;
     left: 0;
     top: 0;

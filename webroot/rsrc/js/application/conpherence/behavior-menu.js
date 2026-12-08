@@ -402,7 +402,7 @@ JX.behavior('conpherence-menu', function(config) {
 
   function onLoadThreadsResponse(r) {
     var layout = JX.$(config.layoutID);
-    var menu = JX.DOM.find(layout, 'div', 'conpherence-menu-pane');
+    var menu = JX.DOM.find(layout, 'nav', 'conpherence-menu-pane');
     JX.DOM.setContent(menu, JX.$H(r));
 
     config.selectedID && selectThreadByID(config.selectedID);

@@ -123,11 +123,12 @@ final class ConpherenceLayoutView extends AphrontTagView {
     return
       array(
         javelin_tag(
-          'div',
+          'nav',
           array(
             'id' => 'conpherence-menu-pane',
             'class' => 'conpherence-menu-pane phabricator-side-menu',
             'sigil' => 'conpherence-menu-pane',
+            'aria-labelledby' => 'room-list-href',
           ),
           $this->threadView),
         javelin_tag(

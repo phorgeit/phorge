@@ -147,9 +147,11 @@ final class PHUICrumbsView extends AphrontView {
     }
 
     return phutil_tag(
-      'div',
+      'nav',
       array(
         'class' => implode(' ', $classes),
+        'role' => 'navigation',
+        'aria-label' => 'Hierarchy path',
       ),
       array(
         $action_view,

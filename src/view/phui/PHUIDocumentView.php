@@ -117,10 +117,12 @@ final class PHUIDocumentView extends AphrontTagView {
         $this->toc);
 
       $table_of_contents = phutil_tag(
-        'div',
+        'nav',
         array(
           'class' => 'phui-document-toc-container',
           'id' => $toc_id,
+          'role' => 'navigation',
+          'aria-label' => pht('Table of Contents'),
         ),
         $toc);
     }
