@@ -57,15 +57,13 @@ final class PhorgeInstallExtensionsWorkflow
 
     if ($args->getArg('from-git')) {
       $installer = new ExtensionInstallGit();
-    }
-
-    if ($args->getArg('from-phar')) {
+    } else if ($args->getArg('from-phar')) {
       $installer = new ExtensionInstallPhar();
-    }
-
-    if ($this->isExtensionKey($uri)) {
+    } else if ($this->isExtensionKey($uri)) {
       $installer = id(new ExtensionInstallFromStore())
         ->setExtensionStores($this->getExtensionStores());
+    } else if (phutil_preg_match('/.git$/', $uri)) {
+      $installer = new ExtensionInstallGit();
     }
 
     if (!$installer) {
@@ -92,7 +90,7 @@ final class PhorgeInstallExtensionsWorkflow
 
   }
 
-  private function confirm($uri, $installer) {
+  private function confirm($uri, PhorgeExtensionInstallerStrategy $installer) {
     $console = PhutilConsole::getConsole();
 
     $text = id(new PhutilConsoleBlock())
@@ -100,16 +98,16 @@ final class PhorgeInstallExtensionsWorkflow
       ->addParagraph(
         pht(
           '1. download the extension the extension from url `%s` to location '.
-          '`%s` (using %s)',
+          '`%s` (using: %s)',
           $uri,
           $installer->getInstallDir(),
-          '???'))
+          $installer->describeCopyingTool()))
       ->addParagraph(
         pht(
           '2. Add the extension to `load-libraries` in %s,'.
-          ' so it will be loaded into %s',
+          ' so it will be loaded into %s.',
           $this->getLocalConfFilename(),
-          'TODO'))
+          PlatformSymbols::getPlatformServerName()))
       ->addParagraph(
         pht(
           'After running, you should run `%s` and restart the server.',

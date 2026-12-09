@@ -73,6 +73,9 @@ final class ExtensionInstallFromStore extends PhorgeExtensionInstallerStrategy {
     return $this->findInStores($source);
   }
 
+  public function describeCopyingTool(): string {
+    return pht('direct download');
+  }
 
   protected function fetchContent($source): string {
     $console = PhutilConsole::getConsole();

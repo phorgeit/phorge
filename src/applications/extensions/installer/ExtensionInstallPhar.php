@@ -2,6 +2,10 @@
 
 final class ExtensionInstallPhar extends PhorgeExtensionInstallerStrategy {
 
+  public function describeCopyingTool(): string {
+    return pht('local file copying');
+  }
+
   protected function fetchContent($source): string {
     $this->assertCanUsePhar();
     $extension_dir = $this->getInstallDir();

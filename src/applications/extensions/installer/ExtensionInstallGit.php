@@ -2,6 +2,10 @@
 
 final class ExtensionInstallGit extends PhorgeExtensionInstallerStrategy {
 
+  public function describeCopyingTool(): string {
+    return pht('git clone');
+  }
+
   protected function fetchContent($source): string {
 
     $source = new PhutilURI($source);

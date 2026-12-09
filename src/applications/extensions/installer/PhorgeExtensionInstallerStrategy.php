@@ -29,6 +29,8 @@ abstract class PhorgeExtensionInstallerStrategy extends Phobject {
    */
   abstract protected function fetchContent($source): string;
 
+  abstract public function describeCopyingTool(): string;
+
   public function getInstallDir() {
     $install_dir = PhabricatorEnv::getEnvConfig('extensions.install-dir');
     Filesystem::createDirectory($install_dir);
