@@ -29,10 +29,9 @@ ul.phui-oi-list-view {
   border-style: solid;
   border-color: {$lightgreyborder};
   border-left-width: 0;
-  margin: 5px 0;
+  margin: 5px 0 4px;
   overflow: hidden;
   background: {$page.content};
-  margin-bottom: 4px;
 }
 
 .phui-oi .phui-icon-view {
@@ -90,7 +89,6 @@ ul.phui-oi-list-view {
 .device-phone .phui-oi-name {
   overflow: visible;
   white-space: normal;
-  font-weight: bold;
 }
 
 .phui-oi-link {
@@ -166,7 +164,6 @@ ul.phui-oi-list-view {
 }
 
 .device-phone .phui-oi-col0 {
-  align-items: start;
   padding-top: 8px;
   padding-left: 4px;
   width: 20px;
@@ -175,14 +172,12 @@ ul.phui-oi-list-view {
 }
 
 .phui-oi-col1 {
-  display: block;
   flex: 1 1 auto;
   min-width: 100px;
   overflow: hidden;
 }
 
 .phui-oi-col2 {
-  display: block;
   flex: 0 0 auto;
   max-width: 100%;
   white-space: nowrap;
@@ -226,7 +221,6 @@ ul.phui-oi-list-view {
   right: 4px;
   top: 4px;
   bottom: 4px;
-  vertical-align: middle;
   text-align: right;
 }
 

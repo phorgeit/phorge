@@ -40,10 +40,6 @@
   border-top: none;
 }
 
-.device-desktop .phui-crumbs-view a:hover {
-  text-decoration: underline;
-}
-
 .phui-crumb-view {
   float: left;
   padding: 8px 0;

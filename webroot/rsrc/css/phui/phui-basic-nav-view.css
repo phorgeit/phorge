@@ -74,7 +74,7 @@
   border-top-right-radius: 3px;
   border-bottom-right-radius: 3px;
   overflow: hidden;
-  text-overflow: ellipsis
+  text-overflow: ellipsis;
 }
 
 .phui-basic-nav .phabricator-side-menu .phui-list-item-icon {
