@@ -1602,6 +1602,8 @@ abstract class PhabricatorEditEngine
   /**
    * Build a raw description of available "Create New Object" UI options so
    * other methods can build menus or buttons.
+   *
+   * @return array
    */
   public function newCreateActionSpecifications(array $parameters) {
     $viewer = $this->getViewer();

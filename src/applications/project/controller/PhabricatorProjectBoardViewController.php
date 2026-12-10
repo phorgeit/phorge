@@ -49,6 +49,11 @@ final class PhabricatorProjectBoardViewController
         ->execute();
     }
 
+    $can_edit = PhabricatorPolicyFilter::hasCapability(
+      $viewer,
+      $project,
+      PhabricatorPolicyCapability::CAN_EDIT);
+
     if (!$columns || !$project->getHasWorkboard()) {
       $has_normal_columns = false;
 
@@ -58,11 +63,6 @@ final class PhabricatorProjectBoardViewController
           break;
         }
       }
-
-      $can_edit = PhabricatorPolicyFilter::hasCapability(
-        $viewer,
-        $project,
-        PhabricatorPolicyCapability::CAN_EDIT);
 
       if (!$has_normal_columns) {
         if (!$can_edit) {
@@ -164,6 +164,17 @@ final class PhabricatorProjectBoardViewController
     $all_tasks = array();
     $column_templates = array();
     $sounds = array();
+
+    $specs = id(new ManiphestEditEngine())
+      ->setViewer($viewer)
+      ->newCreateActionSpecifications(array());
+
+    $can_bulk_edit = PhabricatorPolicyFilter::hasCapability(
+      $viewer,
+      PhabricatorApplication::getByClass(
+        PhabricatorManiphestApplication::class),
+      ManiphestBulkEditCapability::CAPABILITY);
+
     foreach ($visible_columns as $column_phid => $column) {
       $column_tasks = $column_phids[$column_phid];
 
@@ -193,7 +204,13 @@ final class PhabricatorProjectBoardViewController
         $panel->addClass('project-panel-hidden');
       }
 
-      $column_menu = $this->buildColumnMenu($project, $column);
+      $column_menu = $this->buildColumnMenu(
+        $project,
+        $column,
+        $specs,
+        $can_edit,
+        $can_bulk_edit);
+
       $panel->addHeaderAction($column_menu);
 
       if ($column->canHaveTrigger()) {
@@ -348,7 +365,6 @@ final class PhabricatorProjectBoardViewController
       $viewer,
       $project,
       $custom_query,
-      $search_engine,
       $query_key);
 
     $manage_menu = $this->buildManageMenu(
@@ -492,7 +508,6 @@ final class PhabricatorProjectBoardViewController
     PhabricatorUser $viewer,
     PhabricatorProject $project,
     $custom_query,
-    PhabricatorApplicationSearchEngine $engine,
     $query_key) {
 
     $state = $this->getViewState();
@@ -656,7 +671,6 @@ final class PhabricatorProjectBoardViewController
       ->setDisabled(!$can_edit)
       ->setWorkflow(false);
 
-    $manage_uri = $this->getApplicationURI("board/{$id}/manage/");
     $manage_items[] = id(new PhabricatorActionView())
       ->setIcon('fa-gear')
       ->setName(pht('Manage Workboard'))
@@ -708,16 +722,14 @@ final class PhabricatorProjectBoardViewController
    */
   private function buildColumnMenu(
     PhabricatorProject $project,
-    PhabricatorProjectColumn $column) {
+    PhabricatorProjectColumn $column,
+    array $specs,
+    bool $can_edit,
+    bool $can_bulk_edit) {
 
     $request = $this->getRequest();
     $viewer = $request->getUser();
     $state = $this->getViewState();
-
-    $can_edit = PhabricatorPolicyFilter::hasCapability(
-      $viewer,
-      $project,
-      PhabricatorPolicyCapability::CAN_EDIT);
 
     $column_items = array();
 
@@ -726,10 +738,6 @@ final class PhabricatorProjectBoardViewController
     } else {
       $default_phid = $column->getProjectPHID();
     }
-
-    $specs = id(new ManiphestEditEngine())
-      ->setViewer($viewer)
-      ->newCreateActionSpecifications(array());
 
     foreach ($specs as $spec) {
 
@@ -766,12 +774,6 @@ final class PhabricatorProjectBoardViewController
       ->setName(pht('View Tasks as Query'))
       ->setIcon('fa-search')
       ->setHref($query_uri);
-
-    $can_bulk_edit = PhabricatorPolicyFilter::hasCapability(
-      $viewer,
-      PhabricatorApplication::getByClass(
-        PhabricatorManiphestApplication::class),
-      ManiphestBulkEditCapability::CAPABILITY);
 
     $column_move_uri = urisprintf('bulkmove/%d/column/', $column->getID());
     $column_move_uri = $state->newWorkboardURI($column_move_uri);
