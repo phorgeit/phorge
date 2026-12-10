@@ -515,7 +515,6 @@ final class PhabricatorStandardPageView extends PhabricatorBarePageView
     $body = parent::getBody();
 
     $nav = $this->getNavigation();
-    $tabs = $this->getTabs();
     if ($nav) {
       $crumbs = $this->getCrumbs();
       if ($crumbs) {
@@ -527,15 +526,15 @@ final class PhabricatorStandardPageView extends PhabricatorBarePageView
     } else {
       $content = array();
 
+      $tabs = $this->getTabs();
       $crumbs = $this->getCrumbs();
       if ($crumbs) {
-        if ($this->getTabs()) {
+        if ($tabs) {
           $crumbs->setBorder(true);
         }
         $content[] = $crumbs;
       }
 
-      $tabs = $this->getTabs();
       if ($tabs) {
         $content[] = $tabs;
       }
@@ -789,7 +788,6 @@ final class PhabricatorStandardPageView extends PhabricatorBarePageView
     $application_class = null;
     $application_search_icon = null;
     $application_help = null;
-    $controller = $this->getController();
     if ($controller) {
       $application = $controller->getCurrentApplication();
       if ($application) {
