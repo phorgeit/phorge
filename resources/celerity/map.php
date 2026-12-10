@@ -24,7 +24,6 @@ return array(
     'rsrc/audio/basic/pock.mp3' => '0fa843d0',
     'rsrc/audio/basic/tap.mp3' => '02d16994',
     'rsrc/audio/basic/ting.mp3' => 'a6b6540e',
-    'rsrc/css/aphront/aphront-bars.css' => '55071b44',
     'rsrc/css/aphront/dark-console.css' => '2caa6b0b',
     'rsrc/css/aphront/dialog-view.css' => '6f4ea703',
     'rsrc/css/aphront/list-filter-view.css' => 'feb64255',
@@ -459,7 +458,6 @@ return array(
   ),
   'symbols' => array(
     'almanac-css' => '2e050f4f',
-    'aphront-bars' => '55071b44',
     'aphront-dark-console-css' => '2caa6b0b',
     'aphront-dialog-view-css' => '6f4ea703',
     'aphront-list-filter-view-css' => 'feb64255',
