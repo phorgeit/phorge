@@ -61,8 +61,6 @@ final class PhabricatorApplicationSearchController
     }
 
     $engine->setViewer($this->getRequest()->getUser());
-
-    $parent = $this->getDelegatingController();
   }
 
   public function processRequest() {
@@ -665,8 +663,9 @@ final class PhabricatorApplicationSearchController
         ));
     }
 
+    $engine_class = get_class($engine);
+
     foreach ($named_queries as $named_query) {
-      $class = get_class($engine);
       $key = $named_query->getQueryKey();
 
       $item = id(new PHUIObjectItemView())
@@ -699,7 +698,7 @@ final class PhabricatorApplicationSearchController
         if ($named_query->getID()) {
           $disable_href = '/search/delete/id/'.$named_query->getID().'/';
         } else {
-          $disable_href = '/search/delete/key/'.$key.'/'.$class.'/';
+          $disable_href = '/search/delete/key/'.$key.'/'.$engine_class.'/';
         }
 
         $item->addAction(
@@ -723,7 +722,7 @@ final class PhabricatorApplicationSearchController
       $item->addAction(
         id(new PHUIListItemView())
           ->setIcon("{$default_icon} {$default_color}")
-          ->setHref('/search/default/'.$key.'/'.$class.'/')
+          ->setHref('/search/default/'.$key.'/'.$engine_class.'/')
           ->setRenderNameAsTooltip(true)
           ->setName(pht('Make Default'))
           ->setWorkflow(true)
@@ -978,7 +977,6 @@ final class PhabricatorApplicationSearchController
     }
 
     if ($is_dev) {
-      $engine = $this->getSearchEngine();
       $nux_uri = $engine->getQueryBaseURI();
       $nux_uri = id(new PhutilURI($nux_uri))
         ->replaceQueryParam('nux', true);
@@ -987,10 +985,8 @@ final class PhabricatorApplicationSearchController
         ->setIcon('fa-user-plus')
         ->setName(pht('DEV: New User State'))
         ->setHref($nux_uri);
-    }
 
-    if ($is_dev) {
-      $overheated_uri = $this->getRequest()->getRequestURI()
+      $overheated_uri = $request->getRequestURI()
         ->replaceQueryParam('overheated', true);
 
       $actions[] = id(new PhabricatorActionView())
