@@ -307,9 +307,9 @@ abstract class PhabricatorApplicationSearchEngine extends Phobject {
         ->setOptions($orders);
     }
 
-    if (id(new PhabricatorAuditApplication())->isInstalled()) {
+    if ($query && id(new PhabricatorAuditApplication())->isInstalled()) {
       $buckets = $this->newResultBuckets();
-      if ($query && $buckets) {
+      if ($buckets) {
         $bucket_options = array(
           self::BUCKET_NONE => pht('No Bucketing'),
         ) + mpull($buckets, 'getResultBucketName');
