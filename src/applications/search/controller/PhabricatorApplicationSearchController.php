@@ -163,10 +163,9 @@ final class PhabricatorApplicationSearchController
       }
     } else {
       $saved_query = $engine->buildSavedQueryFromRequest($request);
-      // If the query key is null, there are no query parameters to save.
-      if ($query_key !== null) {
-        // Save the query to generate a query key, so "Save Custom Query..." and
-        // other features like "Bulk Edit" and "Export Data" work correctly.
+      // Save the query to generate a query key, so "Save Custom Query..." and
+      // other features like "Bulk Edit" and "Export Data" work correctly.
+      if (!PhabricatorEnv::isReadOnly()) {
         $engine->saveQuery($saved_query);
       }
     }
