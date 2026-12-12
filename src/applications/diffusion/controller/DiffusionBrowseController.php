@@ -158,9 +158,7 @@ final class DiffusionBrowseController extends DiffusionController {
         return $file->getRedirectResponse();
       }
 
-      $data = $file->loadFileData();
-
-      $lfs_ref = $this->getGitLFSRef($repository, $data);
+      $lfs_ref = $this->getGitLFSRef($repository, $file);
       if ($lfs_ref) {
         if ($view == 'git-lfs') {
           $file = $this->loadGitLFSFile($lfs_ref);
@@ -967,10 +965,21 @@ final class DiffusionBrowseController extends DiffusionController {
     return $view;
   }
 
-  private function getGitLFSRef(PhabricatorRepository $repository, $data) {
+  /**
+   * @return PhabricatorRepositoryGitLFSRef|null
+   */
+  private function getGitLFSRef(PhabricatorRepository $repository, $file) {
     if (!$repository->canUseGitLFS()) {
       return null;
     }
+
+    // https://github.com/git-lfs/git-lfs/blob/main/docs/spec.md?plain=1 spec
+    // says that "Pointer files must be less than 1024 bytes in size".
+    if ($file->getByteSize() > 1024) {
+      return null;
+    }
+
+    $data = $file->loadFileData();
 
     $lfs_pattern = '(^version https://git-lfs\\.github\\.com/spec/v1[\r\n])';
     if (!preg_match($lfs_pattern, $data)) {

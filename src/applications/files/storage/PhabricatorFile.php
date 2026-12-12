@@ -822,11 +822,13 @@ final class PhabricatorFile extends PhabricatorFileDAO
     return $hash;
   }
 
+  /**
+   * Load the complete file content.
+   */
   public function loadFileData() {
     $iterator = $this->getFileDataIterator();
     return $this->loadDataFromIterator($iterator);
   }
-
 
   /**
    * Return an iterable which emits file content bytes.
