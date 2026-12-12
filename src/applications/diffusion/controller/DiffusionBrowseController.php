@@ -133,7 +133,6 @@ final class DiffusionBrowseController extends DiffusionController {
     $hit_time_limit = $response['tooSlow'];
 
     $file_phid = $response['filePHID'];
-    $show_editor = false;
     if ($hit_byte_limit) {
       $corpus = $this->buildErrorCorpus(
         pht(
@@ -179,8 +178,6 @@ final class DiffusionBrowseController extends DiffusionController {
 
         $corpus = $this->buildGitLFSCorpus($lfs_ref);
       } else {
-        $show_editor = true;
-
         $ref = id(new PhabricatorDocumentRef())
           ->setFile($file);
 
@@ -194,7 +191,7 @@ final class DiffusionBrowseController extends DiffusionController {
       }
     }
 
-    $bar = $this->buildButtonBar($drequest, $show_editor);
+    $bar = $this->buildButtonBar($drequest);
     $header = $this->buildHeaderView($drequest);
     $header->setHeaderIcon('fa-file-code-o');
 
@@ -442,8 +439,7 @@ final class DiffusionBrowseController extends DiffusionController {
   }
 
   private function buildButtonBar(
-    DiffusionRequest $drequest,
-    $show_editor) {
+    DiffusionRequest $drequest) {
 
     $viewer = $this->getViewer();
     $repository = $drequest->getRepository();
