@@ -7,14 +7,9 @@ final class PonderQuestionListController extends PonderController {
   }
 
   public function handleRequest(AphrontRequest $request) {
-    $query_key = $request->getURIData('queryKey');
-
-    $controller = id(new PhabricatorApplicationSearchController())
-      ->setQueryKey($query_key)
-      ->setSearchEngine(new PonderQuestionSearchEngine())
-      ->setNavigation($this->buildSideNavView());
-
-    return $this->delegateToController($controller);
+    return id(new PonderQuestionSearchEngine())
+      ->setController($this)
+      ->buildResponse();
   }
 
 }

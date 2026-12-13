@@ -8,15 +8,9 @@ final class PhabricatorApplicationsListController
   }
 
   public function handleRequest(AphrontRequest $request) {
-    $viewer = $request->getViewer();
-    $engine = id(new PhabricatorAppSearchEngine())
-      ->setViewer($viewer);
-    $controller = id(new PhabricatorApplicationSearchController())
-      ->setQueryKey($request->getURIData('queryKey'))
-      ->setSearchEngine($engine)
-      ->setNavigation($this->buildSideNavView());
-
-    return $this->delegateToController($controller);
+    return id(new PhabricatorAppSearchEngine())
+      ->setController($this)
+      ->buildResponse();
   }
 
 }
