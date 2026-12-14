@@ -282,7 +282,7 @@ final class PhorgeNotificationsMainMenuBarExtension
           'a',
           array(
             'href' => $settings_uri,
-            'class' => 'setup-unread',
+            'class' => 'alert-notifications setup-unread',
             'id' => $bubble_id,
             'aria-label' => pht('Unresolved account setup issue'),
           ),
