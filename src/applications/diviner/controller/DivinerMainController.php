@@ -33,7 +33,7 @@ final class DivinerMainController extends DivinerController {
     $document->addClass('diviner-view');
 
     if ($books) {
-      $books = msort($books, 'getTitle');
+      $books = msort($books, 'getSortKey');
       $list = array();
       foreach ($books as $book) {
         $item = id(new DivinerBookItemView())
@@ -51,8 +51,7 @@ final class DivinerMainController extends DivinerController {
       $text = pht(
         "(NOTE) **Looking for documentation?** ".
         "If you're looking for help and information about %s, ".
-        "you can [[https://we.phorge.it/diviner/ | ".
-        "browse the public %s documentation]] on the live site.\n\n".
+        "you can [[%s |browse the public documentation]] on the live site.\n\n".
         "Diviner is the documentation generator used to build this ".
         "documentation.\n\n".
         "You haven't generated any Diviner documentation books yet, so ".
@@ -61,7 +60,7 @@ final class DivinerMainController extends DivinerController {
         "here, run this command:\n\n".
         "  %s\n\n",
         PlatformSymbols::getPlatformServerName(),
-        PlatformSymbols::getPlatformServerName(),
+        'https://we.phorge.it/diviner/',
         '$ ./bin/diviner generate');
 
       $text = new PHUIRemarkupView($viewer, $text);
@@ -75,4 +74,5 @@ final class DivinerMainController extends DivinerController {
         $document,
       ));
   }
+
 }

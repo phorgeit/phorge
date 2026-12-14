@@ -9,6 +9,7 @@
   "rules": {
     "(\\.diviner$)": "DivinerArticleAtomizer"
   },
+  "order": 10,
   "groups": {
     "intro": {
       "name": "Introduction"

@@ -34,6 +34,7 @@ abstract class DivinerWorkflow extends PhabricatorManagementWorkflow {
         'name' => 'string',
         'title' => 'optional string',
         'short' => 'optional string',
+        'order' => 'optional int',
         'preface' => 'optional string',
         'root' => 'optional string',
         'uri.source' => 'optional string',

@@ -68,6 +68,8 @@ The properties in this file are:
     is used when there's plenty of display space and should completely describe
     the book. Good titles are things like `"Example Documentation"`, or
     `"libcabin Developer Documentation"`.
+  - `order`: Optional int. The sort order in the main page. Defaults to 1000,
+    and then sorts by title.
   - `short`: Optional. Shorter version of the title for use when display space
     is limited (for example, in navigation breadcrumbs). If omitted, the full
     title is used. Good short titles are things like `"Example Docs"` or

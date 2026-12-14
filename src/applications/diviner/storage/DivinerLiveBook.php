@@ -90,6 +90,11 @@ final class DivinerLiveBook extends DivinerDAO
     return $this->assertAttached($this->projectPHIDs);
   }
 
+  public function getSortKey(): string {
+    return id(new PhutilSortVector())
+      ->addInt($this->getConfig('order', 1000))
+      ->addString($this->getTitle());
+  }
 
 /* -(  PhabricatorPolicyInterface  )----------------------------------------- */
 
