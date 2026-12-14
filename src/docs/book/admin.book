@@ -1,0 +1,37 @@
+{
+  "name": "admin",
+  "title": "Phorge Administrator Guide",
+  "short": "Admin Docs",
+  "preface":
+    "Instructions for installing, configuring, and maintaining a Phorge installation.",
+  "order": 300,
+  "root": "../admin/",
+  "uri.source":
+    "https://we.phorge.it/diffusion/P/browse/master/%f$%l",
+  "rules": {
+    "(\\.diviner$)": "DivinerArticleAtomizer"
+  },
+  "groups": {
+    "intro": {
+      "name": "Introduction"
+    },
+    "config": {
+      "name": "Configuration"
+    },
+    "userguide": {
+      "name": "Advanced Application User Guides"
+    },
+    "diffusion" : {
+      "name": "Diffusion and Hosting Repositories"
+    },
+    "extensions": {
+      "name": "Extending and Customizing Phorge"
+    },
+    "cluster": {
+      "name": "Cluster Configuration"
+    },
+    "fieldmanual": {
+      "name": "Field Manuals"
+    }
+  }
+}

@@ -1,5 +1,5 @@
 @title Events User Guide: Installing Event Listeners
-@group userguide
+@group extensions
 
 Using Phorge event listeners to customize behavior.
 

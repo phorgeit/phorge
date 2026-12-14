@@ -1,4 +1,4 @@
-@title User Guide: UTF-8 and Character Encoding
+@title UTF-8 and Character Encoding
 @group userguide
 
 How Phorge handles character encodings.

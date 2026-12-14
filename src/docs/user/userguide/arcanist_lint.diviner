@@ -1,5 +1,6 @@
 @title Arcanist User Guide: Lint
-@group userguide
+@group arcanist
+@order 500
 
 Guide to lint, linters, and linter configuration.
 

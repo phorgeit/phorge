@@ -1,5 +1,6 @@
 @title Arcanist User Guide: Script and Regex Linter
-@group userguide
+@group arcanist
+@order 500
 
 Explains how to use the Script and Regex linter to invoke an existing
 lint engine that is not integrated with Arcanist.

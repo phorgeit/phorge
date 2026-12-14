@@ -1,5 +1,5 @@
-@title User Guide: Multi-Factor Authentication
-@group userguide
+@title Multi-Factor Authentication
+@group config
 
 Explains how multi-factor authentication works in Phorge.
 

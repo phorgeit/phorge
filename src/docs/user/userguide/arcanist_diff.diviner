@@ -1,5 +1,5 @@
-@title Arcanist User Guide: arc diff
-@group userguide
+@title Differential User Guide: arc diff
+@group differential
 
 Guide to running `arc diff`, to send changes to Differential for review.
 

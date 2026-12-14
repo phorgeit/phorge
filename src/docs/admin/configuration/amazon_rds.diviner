@@ -1,5 +1,6 @@
-@title User Guide: Amazon RDS
+@title Configuration Guide: Amazon RDS
 @group config
+@order 1100
 
 Discusses using Amazon RDS as a database.
 

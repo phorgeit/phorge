@@ -1,5 +1,5 @@
 @title Drydock User Guide: Repository Automation
-@group userguide
+@group harbormaster
 
 Configuring repository automation so Phorge can push commits.
 

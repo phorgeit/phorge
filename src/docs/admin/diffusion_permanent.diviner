@@ -1,5 +1,5 @@
 @title Diffusion User Guide: Permanent Refs
-@group userguide
+@group diffusion
 
 Explains when Diffusion will take actions in response to discovering commits.
 

@@ -1,36 +1,43 @@
 {
-  "name": "phorge",
-  "title": "Phorge Administrator and User Documentation",
+  "name": "user",
+  "title": "Phorge User Documentation",
   "short": "User Docs",
-  "preface": "Instructions for installing, configuring, and using Phorge.",
+  "preface": "Instructions for using Phorge and Arcanist.",
+  "order": 200,
   "root": "../user/",
   "uri.source":
     "https://we.phorge.it/diffusion/P/browse/master/%f$%l",
   "rules": {
     "(\\.diviner$)": "DivinerArticleAtomizer"
   },
-  "order": 10,
   "groups": {
     "intro": {
       "name": "Introduction"
     },
-    "config": {
-      "name": "Configuration"
+    "general" : {
+      "name": "Miscellaneous"
     },
-    "userguide": {
-      "name": "Application User Guides"
+    "arcanist" : {
+      "name": "Arcanist User Guide"
     },
-    "extensions": {
-      "name": "Extending and Customizing Phorge"
+    "differential" : {
+      "name": "Differential"
     },
+    "diffusion" : {
+      "name": "Diffusion and Audit"
+    },
+    "calendar" : {
+      "name": "Calendar"
+    },
+    "applications": {
+      "name": "More Applications"
+    },
+    "harbormaster" : {
+      "name": "Harbormaster, Drydock and Almanac"
+    },
+
     "conduit": {
       "name": "API Documentation"
-    },
-    "cluster": {
-      "name": "Cluster Configuration"
-    },
-    "fieldmanual": {
-      "name": "Field Manuals"
     }
   }
 }

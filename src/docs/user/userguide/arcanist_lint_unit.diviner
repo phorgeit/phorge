@@ -1,5 +1,6 @@
 @title Arcanist User Guide: Customizing Lint, Unit Tests and Workflows
-@group userguide
+@group arcanist
+@order 500
 
 Explains how to build new classes to control how Arcanist behaves.
 

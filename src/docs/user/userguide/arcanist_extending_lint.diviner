@@ -1,5 +1,6 @@
 @title Arcanist User Guide: Customizing Existing Linters
-@group userguide
+@group arcanist
+@order 500
 
 Explains how to customize existing linters.
 

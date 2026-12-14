@@ -1,5 +1,6 @@
 @title Arcanist User Guide: Configuring a New Project
-@group userguide
+@group arcanist
+@order 500
 
 Explains how to configure Arcanist projects with `.arcconfig` files.
 

@@ -3,6 +3,7 @@
   "title": "Phorge Contributor Documentation",
   "short": "Contributor Docs",
   "preface": "Information for Phorge contributors and developers.",
+  "order": 400,
   "root": "../contributor/",
   "uri.source":
     "https://we.phorge.it/diffusion/P/browse/master/%f$%l",

@@ -1,5 +1,6 @@
 @title Arcanist User Guide
-@group userguide
+@group arcanist
+@order 100
 
 Guide to Arcanist, a command-line interface to Phorge.
 
