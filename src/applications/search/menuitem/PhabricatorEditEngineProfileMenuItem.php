@@ -21,17 +21,16 @@ final class PhabricatorEditEngineProfileMenuItem
     return true;
   }
 
-  public function attachForm($form) {
+  public function attachForm(PhabricatorEditEngineConfiguration $form) {
     $this->form = $form;
     return $this;
   }
 
+  /**
+   * @return PhabricatorEditEngineConfiguration|null
+   */
   public function getForm() {
-    $form = $this->form;
-    if (!$form) {
-      return null;
-    }
-    return $form;
+    return $this->form;
   }
 
   /**
@@ -56,10 +55,10 @@ final class PhabricatorEditEngineProfileMenuItem
     }
 
     foreach ($items as $item) {
-      $key = $item->getMenuItemProperty('formKey');
+      $key = $item->getMenuItemProperty(self::FIELD_FORM);
       list($engine_key, $form_key) = PhabricatorEditEngine::splitFullKey($key);
 
-      if (is_numeric($form_key)) {
+      if (ctype_digit($form_key)) {
         $form = idx($form_ids, $form_key, null);
         $item->getMenuItem()->attachForm($form);
       } else if (isset($builtin_map[$engine_key][$form_key])) {
@@ -75,8 +74,9 @@ final class PhabricatorEditEngineProfileMenuItem
     if (!$form) {
       return pht('(Restricted/Invalid Form)');
     }
-    if (phutil_nonempty_string($this->getName($config))) {
-      return $this->getName($config);
+    $name = $this->getName($config);
+    if (phutil_nonempty_string($name)) {
+      return $name;
     } else {
       return $form->getName();
     }
@@ -94,7 +94,7 @@ final class PhabricatorEditEngineProfileMenuItem
         ->setLabel(pht('Form'))
         ->setIsRequired(true)
         ->setDatasource(new PhabricatorEditEngineDatasource())
-        ->setSingleValue($config->getMenuItemProperty('formKey')),
+        ->setSingleValue($config->getMenuItemProperty(self::FIELD_FORM)),
       id(new PhabricatorTextEditField())
         ->setKey('name')
         ->setLabel(pht('Name'))
@@ -142,7 +142,7 @@ final class PhabricatorEditEngineProfileMenuItem
     $viewer = $this->getViewer();
     $errors = array();
 
-    if ($field_key == self::FIELD_FORM) {
+    if ($field_key === self::FIELD_FORM) {
       if ($this->isEmptyTransaction($value, $xactions)) {
        $errors[] = $this->newRequiredError(
          pht('You must choose a form.'),
@@ -152,11 +152,7 @@ final class PhabricatorEditEngineProfileMenuItem
       foreach ($xactions as $xaction) {
         $new = $xaction['new'];
 
-        if (!$new) {
-          continue;
-        }
-
-        if ($new === $value) {
+        if (!$new || $new === $value) {
           continue;
         }
 
