@@ -62,6 +62,7 @@ final class PhabricatorAuthSSHPublicKey extends Phobject {
       'ssh-dss',
       'ssh-rsa',
       'ssh-ed25519',
+      'ssh-mldsa44-ed25519',
       'sk-ssh-ed25519@openssh.com',
       'sk-ecdsa-sha2-nistp256@openssh.com',
       'ecdsa-sha2-nistp256',
