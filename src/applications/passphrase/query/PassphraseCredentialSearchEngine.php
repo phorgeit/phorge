@@ -33,7 +33,19 @@ final class PassphraseCredentialSearchEngine
         ->setAliases(array('author', 'authors', 'authorPHID'))
         ->setDescription(
           pht('Search for credentials with given authors.')),
+      id(new PhabricatorSearchSelectField())
+        ->setLabel(pht('Credential Type'))
+        ->setKey('credentialTypes')
+        ->setDescription(pht('Search for credentials with a given type.'))
+        ->setOptions($this->getCredentialTypeOptions()),
     );
+  }
+
+  private function getCredentialTypeOptions() {
+    $any = array('any' => 'Any');
+    $all_types = PassphraseCredentialType::getAllTypes();
+    $all_types = mpull($all_types, 'getCredentialTypeName');
+    return array_merge($any, $all_types);
   }
 
   protected function buildQueryFromParameters(array $map) {
@@ -49,6 +61,10 @@ final class PassphraseCredentialSearchEngine
 
     if (strlen($map['name'])) {
       $query->withNameContains($map['name']);
+    }
+
+    if ($map['credentialTypes'] !== null && $map['credentialTypes'] !== 'any') {
+      $query->withCredentialTypes(array($map['credentialTypes']));
     }
 
     return $query;
