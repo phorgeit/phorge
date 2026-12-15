@@ -23,62 +23,25 @@ final class PhabricatorAuthSSHPublicKey extends Phobject {
   }
 
   public static function newFromRawKey($entire_key) {
-    $entire_key = trim($entire_key);
-    if (!phutil_nonempty_string($entire_key)) {
-      throw new Exception(pht('No public key was provided.'));
+    $error = self::validateRawKey($entire_key);
+
+    if ($error !== null) {
+      throw new Exception($error);
     }
 
+    $entire_key = trim($entire_key);
     $parts = str_replace("\n", '', $entire_key);
 
     // The third field (the comment) can have spaces in it, so split this
     // into a maximum of three parts.
     $parts = preg_split('/\s+/', $parts, 3);
 
-    if (preg_match('/private\s*key/i', $entire_key)) {
-      // Try to give the user a better error message if it looks like
-      // they uploaded a private key.
-      throw new Exception(pht('Provide a public key, not a private key!'));
-    }
-
-    switch (count($parts)) {
-      case 1:
-        throw new Exception(
-          pht('Provided public key is not properly formatted.'));
-      case 2:
-        // Add an empty comment part.
-        $parts[] = '';
-        break;
-      case 3:
-        // This is the expected case.
-        break;
+    if (count($parts) === 2) {
+      // Add an empty comment part.
+      $parts[] = '';
     }
 
     list($type, $body, $comment) = $parts;
-
-    // The only goal is to prevent user error by nonsense input.
-    // This is just a meaningful subset from 'ssh -Q key'.
-    $recognized_keys = array(
-      'ssh-dsa',
-      'ssh-dss',
-      'ssh-rsa',
-      'ssh-ed25519',
-      'ssh-mldsa44-ed25519',
-      'sk-ssh-ed25519@openssh.com',
-      'sk-ecdsa-sha2-nistp256@openssh.com',
-      'ecdsa-sha2-nistp256',
-      'ecdsa-sha2-nistp384',
-      'ecdsa-sha2-nistp521',
-    );
-
-    if (!in_array($type, $recognized_keys)) {
-      $type_list = implode(', ', $recognized_keys);
-      throw new Exception(
-        pht(
-          'Public key type should be one of: %s',
-          $type_list));
-    }
-
-    self::validateStrength($entire_key, $type);
 
     $public_key = new self();
     $public_key->type = $type;
@@ -163,11 +126,63 @@ final class PhabricatorAuthSSHPublicKey extends Phobject {
   }
 
   /**
+   * Validate a raw public SSH key.
+   *
+   * @param string $entire_key
+   * @return string|null Error message, or null if key is valid and acceptable
+   */
+  public static function validateRawKey($entire_key) {
+    $entire_key = trim($entire_key);
+
+    if (!phutil_nonempty_string($entire_key)) {
+      return pht('No public key was provided.');
+    }
+
+    $parts = str_replace("\n", '', $entire_key);
+    $parts = preg_split('/\s+/', $parts, 3);
+
+    if (phutil_preg_match('/private\s*key/i', $entire_key)) {
+      return pht('Provide a public key, not a private key!');
+    }
+
+    if (count($parts) === 1) {
+      return pht('Provided public key is not properly formatted.');
+    }
+
+    // The only goal is to prevent user error by nonsense input.
+    // This is just a meaningful subset from 'ssh -Q key'.
+    $recognized_keys = array(
+      'ssh-dsa',
+      'ssh-dss',
+      'ssh-rsa',
+      'ssh-ed25519',
+      'ssh-mldsa44-ed25519',
+      'sk-ssh-ed25519@openssh.com',
+      'sk-ecdsa-sha2-nistp256@openssh.com',
+      'ecdsa-sha2-nistp256',
+      'ecdsa-sha2-nistp384',
+      'ecdsa-sha2-nistp521',
+    );
+
+    $type = $parts[0];
+
+    if (!in_array($type, $recognized_keys)) {
+      $type_list = implode(', ', $recognized_keys);
+
+      return pht(
+        'Public key type should be one of: %s',
+        $type_list);
+    }
+
+    return self::validateStrength($entire_key, $type);
+  }
+
+  /**
    * Validate potential key type and bit strength requirements.
    *
    * @param string $entire_key Full key
    * @param string $type Key type
-   * @throws Exception
+   * @return string|null Error message, or null if key is strong enough
    */
   private static function validateStrength($entire_key, $type) {
     $tmp = new TempFile();
@@ -177,8 +192,7 @@ final class PhabricatorAuthSSHPublicKey extends Phobject {
         'ssh-keygen -l -f %s',
         $tmp);
     } catch (CommandException $ex) {
-      throw new Exception(
-        pht('Key is not properly formatted.'));
+      return pht('Key is not properly formatted.');
     } finally {
       unset($tmp);
     }
@@ -190,10 +204,9 @@ final class PhabricatorAuthSSHPublicKey extends Phobject {
     }
 
     if ($required_bits === PHP_INT_MAX) {
-      throw new Exception(
-        pht(
-          'Key uses the disallowed insecure algorithm "%s".',
-          $type));
+      return pht(
+        'Key uses the disallowed insecure algorithm "%s".',
+        $type);
     }
 
 
@@ -201,14 +214,15 @@ final class PhabricatorAuthSSHPublicKey extends Phobject {
     $bit_strength = (int)$bit_strength;
 
     if ($bit_strength < $required_bits) {
-      throw new Exception(
-        pht(
-          'Key has %d bits. Keys with the type "%s" are '.
-          'required to have at least %d bits.',
-          $bit_strength,
-          $type,
-          $required_bits));
+      return pht(
+        'Key has %d bits. Keys with the type "%s" are '.
+        'required to have at least %d bits.',
+        $bit_strength,
+        $type,
+        $required_bits);
     }
+
+    return null;
   }
 
   /**
