@@ -74,10 +74,15 @@ final class PhabricatorAuthSSHPrivateKey extends Phobject {
         $tmp);
     }
 
-    // If that worked, the key is good and the (possibly empty) passphrase is
-    // correct. Strip the passphrase if we have one, then return the bare key.
-
     if (!$err) {
+      // Validate the extracted public key.
+      $error = PhabricatorAuthSSHPublicKey::validateRawKey($stdout);
+      if ($error) {
+        throw new PhabricatorAuthSSHPrivateKeyFormatException($error);
+      }
+
+      // If that worked, the key is good and the (possibly empty) passphrase is
+      // correct. Strip the passphrase if we have one, then return the bare key.
       if ($passphrase) {
         execx(
           'ssh-keygen -p -P %P -N %s -f %R',
