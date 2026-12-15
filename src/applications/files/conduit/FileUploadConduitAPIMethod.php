@@ -23,6 +23,14 @@ final class FileUploadConduitAPIMethod extends FileConduitAPIMethod {
     return 'nonempty guid';
   }
 
+  protected function defineErrorTypes() {
+    return array(
+      'ERR-NO-DATA' => pht(
+        'Field "%s" must be non-empty.',
+        'data_base64'),
+    );
+  }
+
   protected function execute(ConduitAPIRequest $request) {
     $viewer = $request->getUser();
 
@@ -32,7 +40,7 @@ final class FileUploadConduitAPIMethod extends FileConduitAPIMethod {
 
     $data = $request->getValue('data_base64');
     if (!phutil_nonempty_string($data)) {
-      throw new Exception(pht('Field "data_base64" must be non-empty.'));
+      throw new ConduitException('ERR-NO-DATA');
     }
     $data = $this->decodeBase64($data);
     $params = array(
