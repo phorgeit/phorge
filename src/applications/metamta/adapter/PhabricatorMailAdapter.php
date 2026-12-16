@@ -155,6 +155,7 @@ abstract class PhabricatorMailAdapter
     if ($host !== null) {
       $host_blocklist = array(
         '/\.amazonaws\.com\z/',
+        '/\.cloudflare\.net\z/',
         '/\.postmarkapp\.com\z/',
         '/\.sendgrid\.net\z/',
       );
