@@ -1434,6 +1434,11 @@ final class PhabricatorUser
     $key = $this->getUserSetting($preference);
 
     $postprocessor = CelerityPostprocessor::getPostprocessor($key);
+    if (!$postprocessor) {
+      $postprocessor = CelerityPostprocessor::getPostprocessor(
+        CelerityDefaultPostprocessor::POSTPROCESSOR_KEY);
+    }
+
     $variables = $postprocessor->getVariables();
 
     if (!isset($variables[$variable_key])) {
