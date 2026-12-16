@@ -73,7 +73,7 @@ abstract class FileConduitAPIMethod extends ConduitAPIMethod {
   protected function decodeBase64($data) {
     $data = base64_decode($data, $strict = true);
     if ($data === false) {
-      throw new Exception(pht('Unable to decode base64 data!'));
+      throw new ConduitException('ERR-INVALID-DATA');
     }
     return $data;
   }

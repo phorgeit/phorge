@@ -28,6 +28,9 @@ final class FileUploadConduitAPIMethod extends FileConduitAPIMethod {
       'ERR-NO-DATA' => pht(
         'Field "%s" must be non-empty.',
         'data_base64'),
+      'ERR-INVALID-DATA' => pht(
+        'Field "%s" must be valid Base64.',
+        'data_base64'),
     );
   }
 
