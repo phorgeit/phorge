@@ -1287,6 +1287,10 @@ final class PhabricatorUser
         ->setKey('roles')
         ->setType('list<string>')
         ->setDescription(pht('List of account roles.')),
+      id(new PhabricatorConduitSearchFieldSpecification())
+        ->setKey('image')
+        ->setType('string')
+        ->setDescription(pht("The user's avatar image.")),
     );
   }
 
@@ -1324,6 +1328,7 @@ final class PhabricatorUser
     return array(
       'username' => $this->getUsername(),
       'realName' => $this->getRealName(),
+      'image' => $this->getProfileImageURI(),
       'roles' => $roles,
     );
   }
