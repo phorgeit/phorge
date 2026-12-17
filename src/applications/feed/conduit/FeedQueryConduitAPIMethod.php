@@ -47,6 +47,10 @@ final class FeedQueryConduitAPIMethod extends FeedConduitAPIMethod {
         pht(
           'Unsupported view type, possibles are: %s',
           $view_types),
+      'ERR-FILTER-PHIDS' =>
+        pht(
+          '"%s" must be a list of PHIDs.',
+          'filterPHIDs'),
     );
   }
 
@@ -67,6 +71,9 @@ final class FeedQueryConduitAPIMethod extends FeedConduitAPIMethod {
       ->setViewer($user);
 
     $filter_phids = $request->getValue('filterPHIDs');
+    if (!is_array($filter_phids)) {
+      throw new ConduitException('ERR-FILTER-PHIDS');
+    }
     if ($filter_phids) {
       $query->withFilterPHIDs($filter_phids);
     }
