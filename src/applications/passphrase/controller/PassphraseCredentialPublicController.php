@@ -33,11 +33,13 @@ final class PassphraseCredentialPublicController
 
     $public_key = $type->getPublicKey($viewer, $credential);
 
+    Javelin::initBehavior('select-on-click');
     $body = id(new PHUIFormLayoutView())
       ->appendChild(
         id(new AphrontFormTextAreaControl())
           ->setLabel(pht('Public Key'))
           ->setReadOnly(true)
+          ->setSigil('select-on-click')
           ->setValue($public_key));
 
     return $this->newDialog()
