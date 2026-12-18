@@ -49,7 +49,7 @@ final class PhabricatorImageRemarkupRule extends PhutilRemarkupRule {
 
     $args += $defaults;
 
-    if (!strlen($args['uri'])) {
+    if (!phutil_nonempty_string($args['uri'])) {
       return $matches[0];
     }
 
@@ -59,7 +59,7 @@ final class PhabricatorImageRemarkupRule extends PhutilRemarkupRule {
     try {
       $uri = new PhutilURI($args['uri']);
 
-      if (!strlen($uri->getProtocol())) {
+      if (!phutil_nonempty_string($uri->getProtocol())) {
         return $matches[0];
       }
 
