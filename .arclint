@@ -83,12 +83,6 @@
         "3": "disabled"
       }
     },
-    "xhpast": {
-      "type": "xhpast",
-      "include": "(\\.php$)",
-      "standard": "phutil.xhpast",
-      "xhpast.php-version": "7.2.25"
-    },
     "phorge-modular-xact": {
       "type": "phorge-modular-xact",
       "include": "(\\.*Trans.*\\.php$)"
