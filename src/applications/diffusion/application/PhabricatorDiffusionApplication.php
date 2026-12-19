@@ -23,16 +23,19 @@ final class PhabricatorDiffusionApplication extends PhabricatorApplication {
   }
 
   public function getHelpDocumentationArticles(PhabricatorUser $viewer) {
-    return array(
+    $articles = array(
       array(
         'name' => pht('Diffusion User Guide'),
         'href' => PhabricatorEnv::getDoclink('Diffusion User Guide'),
       ),
-      array(
+    );
+    if (id(new PhabricatorAuditApplication())->isInstalled()) {
+      $articles[] = array(
         'name' => pht('Audit User Guide'),
         'href' => PhabricatorEnv::getDoclink('Audit User Guide'),
-      ),
-    );
+      );
+    }
+    return $articles;
   }
 
   public function getRemarkupRules() {
