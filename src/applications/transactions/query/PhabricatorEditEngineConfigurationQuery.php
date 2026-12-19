@@ -107,14 +107,12 @@ final class PhabricatorEditEngineConfigurationQuery
 
     // Now that we've loaded the real results from the database, we're going
     // to load builtins from the edit engines and add them to the list.
-
-    $engines = id(new PhabricatorEditEngineQuery())
-      ->setViewer($this->getViewer())
-      ->execute();
-
-    if ($this->engineKeys) {
-      $engines = array_select_keys($engines, $this->engineKeys);
+    $engine_query = id(new PhabricatorEditEngineQuery())
+      ->setViewer($this->getViewer());
+    if ($this->engineKeys !== null) {
+      $engine_query->withEngineKeys($this->engineKeys);
     }
+    $engines = $engine_query->execute();
 
     // List all the builtins which have already been saved to the database as
     // real objects.
