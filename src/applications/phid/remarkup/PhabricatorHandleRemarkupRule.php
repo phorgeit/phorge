@@ -14,7 +14,6 @@ final class PhabricatorHandleRemarkupRule extends PhutilRemarkupRule {
 
   public function markupHandle(array $matches) {
     $engine = $this->getEngine();
-    $viewer = $engine->getConfig('viewer');
 
     if (!$this->isFlatText($matches[0])) {
       return $matches[0];
@@ -64,7 +63,7 @@ final class PhabricatorHandleRemarkupRule extends PhutilRemarkupRule {
     $phids = array_keys($metadata);
 
     $handles = id(new PhabricatorHandleQuery())
-      ->setViewer($this->getEngine()->getConfig('viewer'))
+      ->setViewer($engine->getConfig('viewer'))
       ->withPHIDs($phids)
       ->execute();
 

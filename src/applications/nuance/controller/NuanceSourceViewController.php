@@ -14,8 +14,6 @@ final class NuanceSourceViewController
       return new Aphront404Response();
     }
 
-    $source_id = $source->getID();
-
     $header = $this->buildHeaderView($source);
     $curtain = $this->buildCurtain($source);
     $properties = $this->buildPropertyView($source);

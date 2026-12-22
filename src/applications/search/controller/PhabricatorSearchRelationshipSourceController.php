@@ -19,7 +19,6 @@ final class PhabricatorSearchRelationshipSourceController
     $source = $relationship->newSource();
     $query = new PhabricatorSavedQuery();
 
-    $action = $request->getURIData('action');
     $query_str = $request->getStr('query');
     $filter = $request->getStr('filter');
 

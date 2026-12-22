@@ -246,7 +246,6 @@ final class PhabricatorPeopleSearchEngine
 
     assert_instances_of($users, PhabricatorUser::class);
 
-    $request = $this->getRequest();
     $viewer = $this->requireViewer();
 
     $list = id(new PHUIObjectItemListView())

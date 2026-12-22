@@ -47,8 +47,6 @@ final class NuanceGitHubRawEvent extends Phobject {
       return false;
     }
 
-    $raw = $this->raw;
-
     switch ($this->getIssueRawKind()) {
       case 'PullRequestEvent':
         return true;

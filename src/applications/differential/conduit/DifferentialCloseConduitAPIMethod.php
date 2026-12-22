@@ -61,7 +61,7 @@ final class DifferentialCloseConduitAPIMethod
 
     $editor = id(new DifferentialTransactionEditor())
       ->setActor($viewer)
-      ->setContentSource($request->newContentSource())
+      ->setContentSource($content_source)
       ->setContinueOnMissingFields(true)
       ->setContinueOnNoEffect(true);
 

@@ -91,9 +91,6 @@ final class NuanceItemManageController extends NuanceController {
   }
 
   private function buildCurtain(NuanceItem $item) {
-    $viewer = $this->getViewer();
-    $id = $item->getID();
-
     $curtain = $this->newCurtainView($item);
 
     $curtain->addAction(

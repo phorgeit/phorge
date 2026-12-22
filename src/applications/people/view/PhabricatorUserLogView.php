@@ -38,8 +38,6 @@ final class PhabricatorUserLogView extends AphrontView {
 
     $base_uri = $this->searchBaseURI;
 
-    $viewer_phid = $viewer->getPHID();
-
     $rows = array();
     foreach ($logs as $log) {
       $session = substr(coalesce($log->getSession(), ''), 0, 6);
