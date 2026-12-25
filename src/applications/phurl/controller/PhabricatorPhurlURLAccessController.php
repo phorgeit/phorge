@@ -11,6 +11,7 @@ final class PhabricatorPhurlURLAccessController
     $viewer = $this->getViewer();
     $id = $request->getURIData('id');
     $alias = $request->getURIData('alias');
+    $url = null;
 
     if ($id) {
       $url = id(new PhabricatorPhurlURLQuery())
