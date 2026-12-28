@@ -12,6 +12,11 @@ final class PhabricatorApplicationTransactionDetailController
   protected function handleTransaction(
     PhabricatorApplicationTransaction $xaction) {
 
+    // Non-text transactions (e.g. subscribers) have no Details View.
+    if (!$xaction->hasChangeDetails()) {
+      return new Aphront404Response();
+    }
+
     $viewer = $this->getViewer();
     $request = $this->getRequest();
 
