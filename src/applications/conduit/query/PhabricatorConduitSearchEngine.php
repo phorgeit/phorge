@@ -199,4 +199,14 @@ final class PhabricatorConduitSearchEngine
       ->setContent($lists);
   }
 
+  public function addNavigationItems(PHUIListView $menu) {
+    parent::addNavigationItems($menu);
+
+    $menu->newLabel(pht('Logs'));
+    $menu->newLink(
+      pht('Call Logs'),
+      $this->getURI('log/'),
+      'log');
+  }
+
 }

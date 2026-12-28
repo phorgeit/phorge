@@ -629,4 +629,19 @@ final class ManiphestTaskSearchEngine
 
     return $export;
   }
+
+  public function addNavigationItems(PHUIListView $menu) {
+    parent::addNavigationItems($menu);
+
+    $viewer = $this->requireViewer();
+    if ($viewer->isLoggedIn()) {
+      // For now, don't give logged-out users access to reports.
+      $menu->newLabel(pht('Reports'));
+      $menu->newLink(
+        pht('Reports'),
+        $this->getURI('report/'),
+        'report');
+    }
+  }
+
 }

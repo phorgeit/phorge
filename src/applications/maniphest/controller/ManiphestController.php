@@ -2,31 +2,6 @@
 
 abstract class ManiphestController extends PhabricatorController {
 
-  public function buildApplicationMenu() {
-    return $this->buildSideNavView()->getMenu();
-  }
-
-  public function buildSideNavView() {
-    $viewer = $this->getViewer();
-
-    $nav = new AphrontSideNavFilterView();
-    $nav->setBaseURI(new PhutilURI($this->getApplicationURI()));
-
-    id(new ManiphestTaskSearchEngine())
-      ->setViewer($viewer)
-      ->addNavigationItems($nav->getMenu());
-
-    if ($viewer->isLoggedIn()) {
-      // For now, don't give logged-out users access to reports.
-      $nav->addLabel(pht('Reports'));
-      $nav->addFilter('report', pht('Reports'));
-    }
-
-    $nav->selectFilter(null);
-
-    return $nav;
-  }
-
   protected function buildApplicationCrumbs() {
     $crumbs = parent::buildApplicationCrumbs();
 

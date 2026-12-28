@@ -181,4 +181,24 @@ final class HeraldRuleSearchEngine extends PhabricatorApplicationSearchEngine {
       return $view;
   }
 
+  public function addNavigationItems(PHUIListView $menu) {
+    parent::addNavigationItems($menu);
+
+    $menu->newLabel(pht('Utilities'));
+    $menu->newLink(
+      pht('Test Console'),
+      $this->getURI('test/'),
+      'test');
+    $menu->newLink(
+      pht('Transcripts'),
+      $this->getURI('transcript/'),
+      'transcript');
+
+    $menu->newLabel(pht('Webhooks'));
+    $menu->newLink(
+      pht('Webhooks'),
+      $this->getURI('webhook/'),
+      'webhook');
+  }
+
 }

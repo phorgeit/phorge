@@ -14,8 +14,7 @@ final class ManiphestTaskListController
       ->setQueryKey($querykey)
       ->setSearchEngine(
         id(new ManiphestTaskSearchEngine())
-          ->setShowBatchControls(true))
-      ->setNavigation($this->buildSideNavView());
+          ->setShowBatchControls(true));
 
     return $this->delegateToController($controller);
   }

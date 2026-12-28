@@ -8,11 +8,9 @@ final class PhabricatorConduitListController
   }
 
   public function handleRequest(AphrontRequest $request) {
-    $controller = id(new PhabricatorApplicationSearchController())
-      ->setQueryKey($request->getURIData('queryKey'))
-      ->setSearchEngine(new PhabricatorConduitSearchEngine())
-      ->setNavigation($this->buildSideNavView());
-    return $this->delegateToController($controller);
+    return id(new PhabricatorConduitSearchEngine())
+      ->setController($this)
+      ->buildResponse();
   }
 
 }

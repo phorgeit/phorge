@@ -2,28 +2,6 @@
 
 abstract class PhabricatorConduitController extends PhabricatorController {
 
-  protected function buildSideNavView() {
-    $viewer = $this->getRequest()->getUser();
-
-    $nav = new AphrontSideNavFilterView();
-    $nav->setBaseURI(new PhutilURI($this->getApplicationURI()));
-
-    id(new PhabricatorConduitSearchEngine())
-      ->setViewer($viewer)
-      ->addNavigationItems($nav->getMenu());
-
-    $nav->addLabel('Logs');
-    $nav->addFilter('log', pht('Call Logs'));
-
-    $nav->selectFilter(null);
-
-    return $nav;
-  }
-
-  public function buildApplicationMenu() {
-    return $this->buildSideNavView()->getMenu();
-  }
-
   protected function renderExampleBox(ConduitAPIMethod $method, $params) {
     $viewer = $this->getViewer();
 
