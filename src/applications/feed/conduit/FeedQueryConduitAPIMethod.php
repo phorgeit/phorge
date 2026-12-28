@@ -70,7 +70,7 @@ final class FeedQueryConduitAPIMethod extends FeedConduitAPIMethod {
     $query = id(new PhabricatorFeedQuery())
       ->setViewer($user);
 
-    $filter_phids = $request->getValue('filterPHIDs');
+    $filter_phids = $request->getValue('filterPHIDs', array());
     if (!is_array($filter_phids)) {
       throw new ConduitException('ERR-FILTER-PHIDS');
     }
