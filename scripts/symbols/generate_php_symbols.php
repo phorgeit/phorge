@@ -8,7 +8,7 @@ $args = new PhutilArgumentParser($argv);
 $args->setSynopsis(pht(<<<EOSYNOPSIS
 **generate_php_symbols.php** [__options__]
 
-  Generate repository symbols using XHPAST. Paths are read from stdin.
+  Generate repository symbols using PHPAST. Paths are read from stdin.
 EOSYNOPSIS
   ));
 $args->parseStandardArguments();
@@ -23,8 +23,8 @@ if (posix_isatty(STDIN)) {
 }
 
 $input = file_get_contents('php://stdin');
-$data = array();
-$futures = array();
+
+$parser = PhutilPHPParserLibrary::getParser();
 
 foreach (explode("\n", trim($input)) as $file) {
   if (!phutil_nonempty_string($file)) {
@@ -32,95 +32,91 @@ foreach (explode("\n", trim($input)) as $file) {
   }
 
   $file = Filesystem::readablePath($file);
-  $data[$file] = Filesystem::readFile($file);
-  $futures[$file] = PhutilXHPASTBinary::getParserFuture($data[$file]);
-}
+  $file_body = Filesystem::readFile($file);
 
-$futures = new FutureIterator($futures);
-foreach ($futures->limit(8) as $file => $future) {
-  $tree = XHPASTTree::newFromDataAndResolvedExecFuture(
-    $data[$file],
-    $future->resolve());
+  $ast = $parser->parse($file_body);
 
-  $root = $tree->getRootNode();
-  $scopes = array();
+  $classlike_finder = new PhpParser\NodeVisitor\FindingVisitor(
+    function ($node) {
+      return $node instanceof PhpParser\Node\Stmt\ClassLike;
+    });
+  $function_finder = new PhpParser\NodeVisitor\FindingVisitor(
+    function ($node) {
+      return $node instanceof PhpParser\Node\Stmt\Function_;
+    });
+  $const_finder = new PhpParser\NodeVisitor\FindingVisitor(
+    function ($node) {
+      return $node instanceof PhpParser\Node\Stmt\Const_;
+    });
 
-  $functions = $root->selectDescendantsOfType('n_FUNCTION_DECLARATION');
-  foreach ($functions as $function) {
-    $name = $function->getChildByIndex(2);
-    // Skip anonymous functions.
-    if (!$name->getConcreteString()) {
-      continue;
-    }
+  $namespace_resolver = new PhpParser\NodeVisitor\NameResolver();
+  $traverser = new PhpParser\NodeTraverser();
+  $traverser->addVisitor($namespace_resolver);
+  $traverser->addVisitor($classlike_finder);
+  $traverser->addVisitor($function_finder);
+  $traverser->addVisitor($const_finder);
+  $traverser->traverse($ast);
+
+
+  /** @var PhpParser\Node\Stmt\Function_ $function */
+  foreach ($function_finder->getFoundNodes() as $function) {
+    $name = $function->name;
     print_symbol($file, 'function', $name);
   }
 
-  $classes = $root->selectDescendantsOfType('n_CLASS_DECLARATION');
-  foreach ($classes as $class) {
-    $class_name = $class->getChildByIndex(1);
-    print_symbol($file, 'class', $class_name);
-    $scopes[] = array($class, $class_name);
-  }
-
-  $interfaces = $root->selectDescendantsOfType('n_INTERFACE_DECLARATION');
-  foreach ($interfaces as $interface) {
-    $interface_name = $interface->getChildByIndex(1);
-    // We don't differentiate classes and interfaces in highlighters.
-    print_symbol($file, 'class', $interface_name);
-    $scopes[] = array($interface, $interface_name);
-  }
-
-  $constants = $root->selectDescendantsOfType('n_CONSTANT_DECLARATION_LIST');
-  foreach ($constants as $constant_list) {
-    foreach ($constant_list->getChildren() as $constant) {
-      $constant_name = $constant->getChildByIndex(0);
-      print_symbol($file, 'constant', $constant_name);
+  // This also covers interfaces, traits and enums
+  /** @var PhpParser\Node\Stmt\ClassLike $class */
+  foreach ($classlike_finder->getFoundNodes() as $class) {
+    if (!$class->name) {
+      continue;
     }
-  }
+    print_symbol($file, 'class', $class->name);
 
-  foreach ($scopes as $scope) {
-    // This prints duplicate symbols in the case of nested classes.
-    // Luckily, PHP doesn't allow those.
-    list($class, $class_name) = $scope;
+    foreach ($class->getMethods() as $method) {
+      print_symbol($file, 'method', $method->name, $class->name);
+    }
 
-    $consts = $class->selectDescendantsOfType(
-      'n_CLASS_CONSTANT_DECLARATION_LIST');
-    foreach ($consts as $const_list) {
-      foreach ($const_list->getChildren() as $const) {
-        $const_name = $const->getChildByIndex(0);
-        print_symbol($file, 'class_const', $const_name, $class_name);
+    foreach ($class->getProperties() as $member) {
+      $prop_item = head($member->props);
+      if (!$prop_item) {
+        continue;
+      }
+      if (!$prop_item instanceof PhpParser\Node\PropertyItem) {
+        throw new Exception(
+          pht('Expected %s, got %s.', 'PropertyItem', get_class($prop_item)));
+      }
+
+      print_symbol($file, 'member', $prop_item->name, $class->name);
+    }
+
+    foreach ($class->getConstants() as $const_list) {
+      foreach ($const_list->consts as $const) {
+        print_symbol($file, 'class_const', $const->name, $class->name);
       }
     }
+  }
 
-    $members = $class->selectDescendantsOfType(
-      'n_CLASS_MEMBER_DECLARATION_LIST');
-    foreach ($members as $member_list) {
-      foreach ($member_list->getChildren() as $member) {
-        if ($member->getTypeName() == 'n_CLASS_MEMBER_MODIFIER_LIST') {
-          continue;
-        }
-        $member_name = $member->getChildByIndex(0);
-        print_symbol($file, 'member', $member_name, $class_name);
-      }
-    }
-
-    $methods = $class->selectDescendantsOfType('n_METHOD_DECLARATION');
-    foreach ($methods as $method) {
-      $method_name = $method->getChildByIndex(2);
-      print_symbol($file, 'method', $method_name, $class_name);
+  /** @var PhpParser\Node\Stmt\Const_ $const_list */
+  foreach ($const_finder->getFoundNodes() as $const_list) {
+    foreach ($const_list->consts as $const) {
+      print_symbol($file, 'constant', $const->name);
     }
   }
+
 }
 
-function print_symbol($file, $type, XHPASTNode $node, $context = null) {
+function print_symbol(
+  $file,
+  $type,
+  PhpParser\Node $node,
+  ?\PhpParser\Node\Identifier $context = null) {
+
   $parts = array(
-    $context ? $context->getConcreteString() : '',
-    // Variable tokens are `$name`, not just `name`, so strip the "$"" off of
-    // class field names
-    ltrim($node->getConcreteString(), '$'),
+    $context ? $context->name : '',
+    $node->name,
     $type,
     'php',
-    $node->getLineNumber(),
+    $node->getStartLine(),
     '/'.ltrim($file, './'),
   );
   echo implode(' ', $parts)."\n";
