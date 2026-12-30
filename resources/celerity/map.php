@@ -7,7 +7,7 @@
  */
 return array(
   'names' => array(
-    'conpherence.pkg.css' => '6b95fabb',
+    'conpherence.pkg.css' => '35513c2a',
     'conpherence.pkg.js' => 'd153366a',
     'core.pkg.css' => 'b479074a',
     'core.pkg.js' => '1f927b2d',
@@ -47,7 +47,7 @@ return array(
     'rsrc/css/application/config/unhandled-exception.css' => '9ecfc00d',
     'rsrc/css/application/conpherence/color.css' => 'b17746b0',
     'rsrc/css/application/conpherence/durable-column.css' => '12d028ca',
-    'rsrc/css/application/conpherence/header-pane.css' => 'c9a3db8e',
+    'rsrc/css/application/conpherence/header-pane.css' => 'e4225f03',
     'rsrc/css/application/conpherence/menu.css' => '989372df',
     'rsrc/css/application/conpherence/message-pane.css' => 'a39b43f3',
     'rsrc/css/application/conpherence/notification.css' => '85c48def',
@@ -472,7 +472,7 @@ return array(
     'config-options-css' => '25d545a9',
     'conpherence-color-css' => 'b17746b0',
     'conpherence-durable-column-view' => '12d028ca',
-    'conpherence-header-pane-css' => 'c9a3db8e',
+    'conpherence-header-pane-css' => 'e4225f03',
     'conpherence-menu-css' => '989372df',
     'conpherence-message-pane-css' => 'a39b43f3',
     'conpherence-notification-css' => '85c48def',
