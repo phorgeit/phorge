@@ -160,13 +160,15 @@ final class PhabricatorConfigEditController
       ->setViewer($viewer)
       ->addHiddenInput('issue', $request->getStr('issue'));
 
-    $application = $option->getGroup()->getApplicationClassName();
-    $application = PhabricatorApplication::getByClass($application);
-    $form->appendChild(
-      id(new AphrontFormStaticControl())
-        ->setDisabled(true)
-        ->setValue($application->getName())
-        ->setLabel(pht('Application source')));
+    if ($group) {
+      $application = $group->getApplicationClassName();
+      $application = PhabricatorApplication::getByClass($application);
+      $form->appendChild(
+        id(new AphrontFormStaticControl())
+          ->setDisabled(true)
+          ->setValue($application->getName())
+          ->setLabel(pht('Application source')));
+    }
 
     $description = $option->newDescriptionRemarkupView($viewer);
     if ($description) {
