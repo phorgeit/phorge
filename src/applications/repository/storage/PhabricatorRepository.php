@@ -682,7 +682,6 @@ final class PhabricatorRepository extends PhabricatorRepositoryDAO
   }
 
   public function generateURI(array $params) {
-    $req_branch = false;
     $req_commit = false;
 
     $action = idx($params, 'action');
@@ -728,13 +727,6 @@ final class PhabricatorRepository extends PhabricatorRepositoryDAO
       throw new Exception(
         pht(
           'Diffusion URI action "%s" requires commit!',
-          $action));
-    }
-
-    if ($req_branch && !strlen($branch)) {
-      throw new Exception(
-        pht(
-          'Diffusion URI action "%s" requires branch!',
           $action));
     }
 
