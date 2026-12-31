@@ -56,9 +56,9 @@ These references will also show when an object changes state (for instance, a
 task or revision is closed). Some types of objects support richer embedding,
 providing a more engaging experience, such as:
 
-  {{W5}}        # Dashboard panel
-  {{P31}}       # a Paste
-  {{C121}}      # a ticking countdown
+  {W5}        # Dashboard panel
+  {P31}       # a Paste
+  {C121}      # a ticking countdown
 
 If the object's PHID is known, it can be used directly in this syntax:
 
