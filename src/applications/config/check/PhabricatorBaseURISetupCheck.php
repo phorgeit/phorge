@@ -7,29 +7,19 @@ final class PhabricatorBaseURISetupCheck extends PhabricatorSetupCheck {
   }
 
   protected function executeChecks() {
-    $base_uri = PhabricatorEnv::getEnvConfig('phabricator.base-uri');
 
+    $this->checkHostHeader();
+    $this->checkBaseUriConfig();
+  }
+
+
+  private function checkHostHeader() {
     $host_header = AphrontRequest::getHTTPHeader('Host');
-    if (strpos($host_header, '.') === false) {
-      if (!strlen(trim($host_header))) {
-        $name = pht('No "Host" Header');
-        $summary = pht('No "Host" header present in request.');
-        $message = pht(
-          'This request did not include a "Host" header. This may mean that '.
-          'your webserver (like nginx or apache) is misconfigured so the '.
-          '"Host" header is not making it to this software, or that you are '.
-          'making a raw request without a "Host" header using a tool or '.
-          'library.'.
-          "\n\n".
-          'If you are using a web browser, check your webserver '.
-          'configuration. If you are using a tool or library, check how the '.
-          'request is being constructed.'.
-          "\n\n".
-          'It is also possible (but very unlikely) that some other network '.
-          'device (like a load balancer) is stripping the header.'.
-          "\n\n".
-          'Requests must include a valid "Host" header.');
-      } else {
+
+    $name = null;
+
+    if (phutil_nonempty_string($host_header)) {
+      if (strpos($host_header, '.') === false) {
         $name = pht('Bad "Host" Header');
         $summary = pht('Request has bad "Host" header.');
         $message = pht(
@@ -52,14 +42,41 @@ final class PhabricatorBaseURISetupCheck extends PhabricatorSetupCheck {
           'Requests must include a valid "Host" header.',
           $host_header);
       }
-
-      $this
-        ->newIssue('request.host')
-        ->setName($name)
-        ->setSummary($summary)
-        ->setMessage($message)
-        ->setIsFatal(true);
+    } else {
+      $name = pht('No "Host" Header');
+      $summary = pht('No "Host" header present in request.');
+      $message = pht(
+        'This request did not include a "Host" header. This may mean that '.
+        'your webserver (like nginx or apache) is misconfigured so the '.
+        '"Host" header is not making it to this software, or that you are '.
+        'making a raw request without a "Host" header using a tool or '.
+        'library.'.
+        "\n\n".
+        'If you are using a web browser, check your webserver '.
+        'configuration. If you are using a tool or library, check how the '.
+        'request is being constructed.'.
+        "\n\n".
+        'It is also possible (but very unlikely) that some other network '.
+        'device (like a load balancer) is stripping the header.'.
+        "\n\n".
+        'Requests must include a valid "Host" header.');
     }
+
+    if ($name === null) {
+      return;
+    }
+
+    $this
+      ->newIssue('request.host')
+      ->setName($name)
+      ->setSummary($summary)
+      ->setMessage($message)
+      ->setIsFatal(true);
+  }
+
+  private function checkBaseUriConfig() {
+
+    $base_uri = PhabricatorEnv::getEnvConfig('phabricator.base-uri');
 
     if ($base_uri) {
       return;
@@ -101,4 +118,5 @@ final class PhabricatorBaseURISetupCheck extends PhabricatorSetupCheck {
           PlatformSymbols::getPlatformServerPath(),
           $base_uri_guess));
   }
+
 }
