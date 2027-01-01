@@ -651,8 +651,6 @@ final class DiffusionCommitController extends DiffusionController {
     }
 
     if ($push_logs) {
-      $pushed_list = new PHUIStatusListView();
-
       foreach ($push_logs as $push_log) {
         $pusher_date = $push_log->getEpoch();
         $pusher_date = phabricator_datetime($pusher_date, $viewer);
