@@ -555,18 +555,20 @@ final class ManiphestTaskDetailController extends ManiphestController {
     $in_type = ManiphestTaskHasDuplicateTaskEdgeType::EDGECONST;
     $in_phids = $edge_query->getDestinationPHIDs(array(), array($in_type));
 
+    if (!$in_phids) {
+      return null;
+    }
+
     $viewer = $this->getViewer();
     $in_handles = $viewer->loadHandles($in_phids);
     $in_handles = $this->getCompleteHandles($in_handles);
-
-    $view = new PHUIPropertyListView();
 
     if (!count($in_handles)) {
       return null;
     }
 
-    $view->addProperty(
-      pht('Duplicates Merged Here'), $in_handles->renderList());
+    $view = id(new PHUIPropertyListView())
+      ->addProperty(pht('Duplicates Merged Here'), $in_handles->renderList());
 
     return id(new PHUITabView())
       ->setName(pht('Duplicates'))
