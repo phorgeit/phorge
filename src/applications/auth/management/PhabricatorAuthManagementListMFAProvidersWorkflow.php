@@ -6,7 +6,7 @@ final class PhabricatorAuthManagementListMFAProvidersWorkflow
   protected function didConstruct() {
     $this
       ->setName('list-mfa-providers')
-      ->setExamples('**list-mfa-providerrs**')
+      ->setExamples('**list-mfa-providers**')
       ->setSynopsis(
         pht(
           'List available multi-factor authentication providers.'))
