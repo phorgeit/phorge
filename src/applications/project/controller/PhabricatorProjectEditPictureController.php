@@ -299,9 +299,13 @@ final class PhabricatorProjectEditPictureController
       $project,
       PhabricatorProject::ITEM_MANAGE);
 
+    $crumbs = $this->buildApplicationCrumbs();
+    $crumbs->addTextCrumb($title);
+
     return $this->newPage()
       ->setTitle($title)
       ->setNavigation($nav)
+      ->setCrumbs($crumbs)
       ->appendChild(
         array(
           $form_box,
