@@ -13,12 +13,9 @@ final class PhrequentListController extends PhrequentController {
   }
 
   public function processRequest() {
-    $controller = id(new PhabricatorApplicationSearchController())
-      ->setQueryKey($this->queryKey)
-      ->setSearchEngine(new PhrequentSearchEngine())
-      ->setNavigation($this->buildSideNavView());
-
-    return $this->delegateToController($controller);
+    return id(new PhrequentSearchEngine())
+      ->setController($this)
+      ->buildResponse();
   }
 
 }

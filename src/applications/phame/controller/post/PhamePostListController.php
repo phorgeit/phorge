@@ -7,32 +7,9 @@ final class PhamePostListController extends PhamePostController {
   }
 
   public function handleRequest(AphrontRequest $request) {
-    $query_key = $request->getURIData('queryKey');
-    $controller = id(new PhabricatorApplicationSearchController())
-      ->setQueryKey($query_key)
-      ->setSearchEngine(new PhamePostSearchEngine())
-      ->setNavigation($this->buildSideNavView());
-
-    return $this->delegateToController($controller);
+    return id(new PhamePostSearchEngine())
+      ->setController($this)
+      ->buildResponse();
   }
-
-  public function buildSideNavView() {
-    $viewer = $this->getRequest()->getUser();
-
-    $nav = new AphrontSideNavFilterView();
-    $nav->setBaseURI(new PhutilURI($this->getApplicationURI()));
-
-    id(new PhamePostSearchEngine())
-      ->setViewer($viewer)
-      ->addNavigationItems($nav->getMenu());
-
-    $nav->addLabel(pht('Blogs'));
-    $nav->addFilter('blog/', pht('Manage Blogs'));
-
-    $nav->selectFilter(null);
-
-    return $nav;
-  }
-
 
 }

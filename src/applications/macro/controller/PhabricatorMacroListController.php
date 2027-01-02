@@ -11,8 +11,7 @@ final class PhabricatorMacroListController extends PhabricatorMacroController {
 
     $controller = id(new PhabricatorApplicationSearchController())
       ->setQueryKey($key)
-      ->setSearchEngine(new PhabricatorMacroSearchEngine())
-      ->setNavigation($this->buildSideNavView());
+      ->setSearchEngine(new PhabricatorMacroSearchEngine());
 
     return $this->delegateToController($controller);
   }

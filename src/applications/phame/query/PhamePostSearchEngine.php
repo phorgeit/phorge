@@ -144,4 +144,14 @@ final class PhamePostSearchEngine
     return $result;
   }
 
+  public function addNavigationItems(PHUIListView $menu) {
+    parent::addNavigationItems($menu);
+
+    $menu->newLabel(pht('Blogs'));
+    $menu->newLink(
+      pht('Manage Blogs'),
+      $this->getApplicationURI('blog/'),
+      'blog');
+  }
+
 }
