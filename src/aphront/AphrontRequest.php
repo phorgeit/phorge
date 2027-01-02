@@ -439,7 +439,7 @@ final class AphrontRequest extends Phobject {
 
   public function clearCookie($name) {
     $this->setCookieWithExpiration($name, '', time() - (60 * 60 * 24 * 30));
-    unset($_COOKIE[$name]);
+    unset($_COOKIE[$this->getPrefixedCookieName($name)]);
   }
 
   /**
