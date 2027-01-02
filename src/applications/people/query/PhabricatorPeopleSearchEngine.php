@@ -354,4 +354,34 @@ final class PhabricatorPeopleSearchEngine
     return $export;
   }
 
+  public function addNavigationItems(PHUIListView $menu) {
+    $viewer = $this->requireViewer();
+    parent::addNavigationItems($menu);
+
+    $is_admin = $viewer->getIsAdmin();
+    $can_invite = PhabricatorPolicyFilter::hasCapability(
+      $viewer,
+      $this->getApplication(),
+      PeopleCreateUsersCapability::CAPABILITY);
+
+    if ($is_admin || $can_invite) {
+      $menu->newLabel(pht('User Administration'));
+    }
+
+    if ($is_admin) {
+      $menu->newLink(
+        pht('Activity Logs'),
+        $this->getURI('logs/'),
+        'logs');
+    }
+    if ($can_invite) {
+      $menu->newLink(
+        pht('Email Invitations'),
+        $this->getURI('invite/'),
+        'invite');
+    }
+
+    return $this;
+  }
+
 }
