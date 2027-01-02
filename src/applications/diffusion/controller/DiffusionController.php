@@ -268,7 +268,8 @@ abstract class DiffusionController extends PhabricatorController {
 
   protected function renderPathLinks(DiffusionRequest $drequest, $action) {
     $path = $drequest->getPath();
-    $path_parts = array_filter(explode('/', trim($path, '/')));
+    $path_parts = explode('/', trim($path, '/'));
+    $path_parts = array_diff($path_parts, array(''));
 
     $divider = phutil_tag(
       'span',
